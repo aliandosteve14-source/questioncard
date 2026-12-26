@@ -1,22 +1,25 @@
-/* 1. Keluarga: Oranye - Koral Cerah */
-    .cat-keluarga {
-      background: linear-gradient(145deg, #FB7185 0%, #F97316 100%);
-      box-shadow: 0 8px 0 #C2410C, 0 14px 24px rgba(249, 115, 22, 0.35);
-    }
-    /* 2. Pasangan: Pink - Magenta Cerah */
-    .cat-pasangan {
-      background: linear-gradient(145deg, #F472B6 0%, #D946EF 100%);
-      box-shadow: 0 8px 0 #A21CAF, 0 14px 24px rgba(217, 70, 239, 0.35);
-    }
-    /* 3. Kehidupan: Biru - Toska Cerah */
-    .cat-kehidupan {
-      background: linear-gradient(145deg, #38BDF8 0%, #0D9488 100%);
-      box-shadow: 0 8px 0 #0F766E, 0 14px 24px rgba(13, 148, 136, 0.35);
-    }
-    /* 4. Sosial: Ungu - Kuning Cerah */
-    .cat-sosial {
-      background: linear-gradient(145deg, #8B5CF6 0%, #F59E0B 100%);
-      box-shadow: 0 8px 0 #6D28D9, 0 14px 24px rgba(139, 92, 246, 0.35);
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Obrolan Dua" />
+  <meta name="theme-color" content="#FFF7ED" />
+  <title>Obrolan Dua — Edisi 2026–2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-a: #FFF7ED;
+      --bg-b: #FFEDD5;
+      --blob-1: rgba(251, 146, 60, 0.28);
+      --blob-2: rgba(244, 114, 182, 0.24);
+      --accent: #F97316;
+      --accent-dark: #C2410C;
+      --card-border: #FDBA74;
     }
 
     * {
@@ -29,7 +32,7 @@
       margin: 0;
       padding: 0;
       min-height: 100dvh;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background: #1E1B4B;
       overflow-x: hidden;
     }
@@ -45,8 +48,10 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: background 0.5s ease;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.38);
+      transition: background 0.45s ease;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
     /* Latar gelembung dinamis */
@@ -56,7 +61,7 @@
       filter: blur(2px);
       pointer-events: none;
       z-index: 0;
-      transition: background 0.5s ease, transform 0.8s ease;
+      transition: background 0.5s ease;
       animation: floatBlob 10s ease-in-out infinite alternate;
     }
     .blob-1 {
@@ -75,47 +80,181 @@
       animation-delay: -3s;
     }
     .blob-3 {
-      width: 115px;
-      height: 115px;
-      top: 42%;
-      left: -35px;
+      width: 110px;
+      height: 110px;
+      top: 44%;
+      left: -30px;
       background: var(--blob-1);
-      opacity: 0.7;
+      opacity: 0.65;
       animation-delay: -5s;
     }
 
     @keyframes floatBlob {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(16px, 22px) scale(1.08); }
+      100% { transform: translate(16px, 20px) scale(1.08); }
     }
 
     .font-display {
-      font-family: 'Fredoka', system-ui, sans-serif;
+      font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 18px 24px;
+    }
+
+    .hidden-screen {
+      display: none !important;
+    }
+
+    /* Header & Utility */
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #334155;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
     }
 
     /* Tombol 3D tactile ala game kasual */
     .btn-3d {
-      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      border: none;
+      outline: none;
       cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
     }
     .btn-3d:active {
       transform: translateY(4px) scale(0.98);
     }
 
-    /* Kartu kategori di menu utama */
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid #F1F5F9;
+      box-shadow: 0 4px 0 #E2E8F0, 0 8px 16px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid #F1F5F9;
+      box-shadow: 0 4px 0 #E2E8F0, 0 8px 16px rgba(15, 23, 42, 0.08);
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    /* Hero Menu */
+    .hero {
+      text-align: center;
+      margin: 22px 0 18px;
+    }
+
+    .hero-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #FB7185 0%, #F97316 55%, #FBBF24 100%);
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.3);
+      font-size: 32px;
+      margin-bottom: 12px;
+      transform: rotate(-4deg);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, #EC4899, #F97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin: 8px auto 0;
+      max-width: 310px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #475569;
+    }
+
+    /* Grid 2x2 Kategori */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 8px 0 16px;
+    }
+
     .cat-card {
       position: relative;
       border-radius: 26px;
       padding: 18px 16px;
-      color: #fff;
+      color: #ffffff;
+      text-align: left;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 158px;
-      border: 3px solid rgba(255, 255, 255, 0.6);
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+      min-height: 162px;
+      border: 3px solid rgba(255, 255, 255, 0.65);
       cursor: pointer;
       overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
     }
     .cat-card::after {
       content: '';
@@ -136,23 +275,142 @@
     }
 
     .cat-keluarga {
-      background: linear-gradient(145deg, #FB923C 0%, #F59E0B 100%);
-      box-shadow: 0 8px 0 #C2410C, 0 14px 24px rgba(249, 115, 22, 0.35);
+      background: linear-gradient(145deg, #FB923C 0%, #F97316 100%);
+      box-shadow: 0 8px 0 #C2410C, 0 14px 24px rgba(249, 115, 22, 0.32);
     }
     .cat-pasangan {
-      background: linear-gradient(145deg, #FB7185 0%, #EC4899 100%);
-      box-shadow: 0 8px 0 #BE185D, 0 14px 24px rgba(236, 72, 153, 0.35);
+      background: linear-gradient(145deg, #F472B6 0%, #DB2777 100%);
+      box-shadow: 0 8px 0 #9D174D, 0 14px 24px rgba(236, 72, 153, 0.32);
     }
     .cat-kehidupan {
-      background: linear-gradient(145deg, #2DD4BF 0%, #10B981 100%);
-      box-shadow: 0 8px 0 #047857, 0 14px 24px rgba(16, 185, 129, 0.35);
+      background: linear-gradient(145deg, #38BDF8 0%, #0D9488 100%);
+      box-shadow: 0 8px 0 #0F766E, 0 14px 24px rgba(13, 148, 136, 0.32);
     }
     .cat-sosial {
-      background: linear-gradient(145deg, #818CF8 0%, #7C3AED 100%);
-      box-shadow: 0 8px 0 #5B21B6, 0 14px 24px rgba(124, 58, 237, 0.35);
+      background: linear-gradient(145deg, #8B5CF6 0%, #F59E0B 100%);
+      box-shadow: 0 8px 0 #6D28D9, 0 14px 24px rgba(139, 92, 246, 0.32);
     }
 
-    /* Area tumpukan kartu */
+    .cat-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .cat-emoji-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+    }
+
+    .cat-count {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.26);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cat-name {
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-top: 16px;
+    }
+
+    .cat-desc {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 3px;
+    }
+
+    /* Footer Menu */
+    .menu-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 0 #E2E8F0, 0 8px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .tiny-note {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+      text-align: center;
+    }
+
+    /* Game Screen */
+    .cat-pill-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 16px;
+      color: #ffffff;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+      padding: 0 2px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      padding: 2px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Stage Tumpukan Kartu */
     .card-stage {
       position: relative;
       perspective: 1200px;
@@ -161,28 +419,28 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 0;
+      padding: 18px 0;
     }
 
-    .card-shadow-back {
+    .card-back-1, .card-back-2 {
       position: absolute;
       width: 88%;
       max-width: 374px;
-      height: 410px;
-      border-radius: 34px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 3px solid rgba(255, 255, 255, 0.92);
-      transform: translateY(14px) rotate(-3deg) scale(0.95);
-      z-index: 1;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      height: 390px;
+      border-radius: 32px;
+      pointer-events: none;
     }
-    .card-shadow-back-2 {
-      position: absolute;
-      width: 88%;
-      max-width: 374px;
-      height: 410px;
-      border-radius: 34px;
-      background: rgba(255, 255, 255, 0.44);
+
+    .card-back-1 {
+      background: rgba(255, 255, 255, 0.68);
+      border: 3px solid rgba(255, 255, 255, 0.94);
+      transform: translateY(13px) rotate(-3deg) scale(0.95);
+      z-index: 1;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .card-back-2 {
+      background: rgba(255, 255, 255, 0.45);
       border: 3px solid rgba(255, 255, 255, 0.72);
       transform: translateY(22px) rotate(3.4deg) scale(0.91);
       z-index: 0;
@@ -193,12 +451,12 @@
       z-index: 2;
       width: 92%;
       max-width: 386px;
-      min-height: 415px;
-      background: #FFFFFF;
-      border-radius: 34px;
+      min-height: 395px;
+      background: #ffffff;
+      border-radius: 32px;
       border: 4px solid var(--card-border);
       box-shadow: 0 11px 0 var(--card-border), 0 24px 40px rgba(15, 23, 42, 0.14);
-      padding: 26px 24px;
+      padding: 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -207,16 +465,70 @@
       transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .card-num {
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: #CBD5E1;
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 4px;
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-size: 24px;
+      line-height: 1.38;
+      font-weight: 600;
+      color: #1E293B;
+    }
+
+    .card-foot {
+      padding-top: 14px;
+      border-top: 2px dashed #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+
     .card-exit {
-      animation: cardSlideOut 0.3s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+      animation: cardSlideOut 0.28s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
     }
     .card-enter {
-      animation: cardBounceIn 0.45s cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
+      animation: cardBounceIn 0.42s cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
     }
 
     @keyframes cardSlideOut {
       0% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
-      100% { transform: translateX(-120%) rotate(-14deg) scale(0.9); opacity: 0; }
+      100% { transform: translateX(-118%) rotate(-13deg) scale(0.9); opacity: 0; }
     }
     @keyframes cardBounceIn {
       0% { transform: translateX(85%) rotate(10deg) scale(0.88); opacity: 0; }
@@ -224,7 +536,87 @@
       100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
     }
 
-    /* Confetti particle */
+    /* Tombol Utama Bawah */
+    .game-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 20px;
+      color: #ffffff;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      box-shadow: 0 6px 0 var(--accent-dark), 0 12px 24px rgba(15, 23, 42, 0.16);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #334155;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 0 #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Screen Done */
+    .done-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .done-box {
+      width: 100%;
+      max-width: 356px;
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 30px 24px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    .done-emoji {
+      font-size: 58px;
+      margin-bottom: 10px;
+    }
+
+    .done-title {
+      margin: 0;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-size: 30px;
+      color: #0F172A;
+    }
+
+    .done-desc {
+      margin: 8px 0 22px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #475569;
+    }
+
+    /* Confetti */
     .confetti-piece {
       position: fixed;
       width: 10px;
@@ -232,18 +624,19 @@
       border-radius: 3px;
       pointer-events: none;
       z-index: 99;
-      animation: confettiFall 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    }
-    @keyframes confettiFall {
-      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.4); opacity: 0; }
+      animation: confettiFall 1.05s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    /* Modal konfirmasi */
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.35); opacity: 0; }
+    }
+
+    /* Modal Konfirmasi */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.56);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
@@ -251,238 +644,223 @@
       padding: 20px;
       z-index: 50;
     }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
     .modal-box {
       width: 100%;
       max-width: 340px;
-      background: #fff;
+      background: #ffffff;
       border-radius: 28px;
       padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
     @keyframes popIn {
-      0% { transform: scale(0.82); opacity: 0; }
+      0% { transform: scale(0.84); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .screen {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 18px 18px 24px;
+    .modal-title {
+      margin: 6px 0 0;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-size: 21px;
+      color: #0F172A;
     }
-    .hidden-screen {
-      display: none !important;
+
+    .modal-desc {
+      margin: 8px 0 20px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #64748B;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .modal-cancel {
+      background: #F1F5F9;
+      color: #475569;
+      box-shadow: 0 3px 0 #CBD5E1;
+    }
+
+    .modal-confirm {
+      background: #F43F5E;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #BE123C;
     }
   </style>
 </head>
 <body>
-  <div class="phone-shell" id="phoneShell">
-    <!-- Gelembung dekoratif dinamis -->
+  <div class="phone-shell">
     <div class="bg-blob blob-1"></div>
     <div class="bg-blob blob-2"></div>
     <div class="bg-blob blob-3"></div>
 
-    <!-- ==================== LAYAR 1: MENU UTAMA ==================== -->
-    <main id="screenMenu" class="screen justify-between">
-      <!-- Top Bar -->
-      <div class="flex items-center justify-between">
-        <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur px-3.5 py-1.5 rounded-full shadow-sm border border-white">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="text-[11px] font-extrabold tracking-wide text-slate-700">600 KARTU UNIK • TANPA ULANG</span>
+    <!-- LAYAR 1: MENU UTAMA -->
+    <main id="screenMenu" class="screen">
+      <div class="row-between">
+        <div class="pill-badge">
+          <span class="live-dot"></span>
+          <span>600 KARTU • EDISI 2026–2027</span>
         </div>
-        <button id="btnSoundMenu" aria-label="Toggle suara" class="btn-3d w-10 h-10 rounded-full bg-white border-2 border-white shadow-md flex items-center justify-center text-lg">
-          🔊
-        </button>
+        <button id="btnSoundMenu" class="btn-3d icon-btn" aria-label="Toggle suara">🔊</button>
       </div>
 
-      <!-- Hero Judul -->
-      <div class="text-center my-4">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-br from-rose-400 via-orange-400 to-amber-300 shadow-lg border-4 border-white mb-3 rotate-[-4deg]">
-          <span class="text-3xl">💬</span>
-        </div>
-        <h1 class="font-display text-4xl font-bold text-slate-900 tracking-tight leading-none">
-          Obrolan <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-orange-500">Dua</span>
-        </h1>
-        <p class="text-sm font-semibold text-slate-600 mt-2 px-3">
-          Pilih kategori, langsung buka kartunya, dan ngobrol bareng tanpa batas waktu.
-        </p>
+      <div class="hero">
+        <div class="hero-icon">💬</div>
+        <h1 class="hero-title">Obrolan <span>Dua</span></h1>
+        <p class="hero-sub">Pilih kategori, langsung buka kartunya, dan ngobrol seru berdua tanpa giliran.</p>
       </div>
 
-      <!-- Grid 4 Kategori -->
-      <div class="grid grid-cols-2 gap-3.5 my-2">
-        <!-- Keluarga -->
+      <div class="cat-grid">
         <button class="cat-card cat-keluarga" data-cat="keluarga">
-          <div class="flex items-start justify-between w-full">
-            <span class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🏡</span>
-            <span class="text-[11px] font-extrabold bg-white/25 px-2.5 py-1 rounded-full" id="prog-keluarga">0 / 150</span>
+          <div class="cat-top">
+            <span class="cat-emoji-box">🏡</span>
+            <span class="cat-count" id="prog-keluarga">0 / 150</span>
           </div>
-          <div class="mt-4">
-            <div class="font-display text-xl font-bold leading-tight">Keluarga</div>
-            <div class="text-[11px] font-semibold text-white/90 mt-0.5">Boundary & tradisi baru</div>
+          <div>
+            <div class="cat-name">Keluarga</div>
+            <div class="cat-desc">Boundary & tradisi baru</div>
           </div>
         </button>
 
-        <!-- Pasangan -->
         <button class="cat-card cat-pasangan" data-cat="pasangan">
-          <div class="flex items-start justify-between w-full">
-            <span class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center text-2xl shadow-inner">💕</span>
-            <span class="text-[11px] font-extrabold bg-white/25 px-2.5 py-1 rounded-full" id="prog-pasangan">0 / 150</span>
+          <div class="cat-top">
+            <span class="cat-emoji-box">💕</span>
+            <span class="cat-count" id="prog-pasangan">0 / 150</span>
           </div>
-          <div class="mt-4">
-            <div class="font-display text-xl font-bold leading-tight">Pasangan</div>
-            <div class="text-[11px] font-semibold text-white/90 mt-0.5">Flag, ego & receh</div>
+          <div>
+            <div class="cat-name">Pasangan</div>
+            <div class="cat-desc">Flag, ego & receh</div>
           </div>
         </button>
 
-        <!-- Kehidupan -->
         <button class="cat-card cat-kehidupan" data-cat="kehidupan">
-          <div class="flex items-start justify-between w-full">
-            <span class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center text-2xl shadow-inner">⚡</span>
-            <span class="text-[11px] font-extrabold bg-white/25 px-2.5 py-1 rounded-full" id="prog-kehidupan">0 / 150</span>
+          <div class="cat-top">
+            <span class="cat-emoji-box">⚡</span>
+            <span class="cat-count" id="prog-kehidupan">0 / 150</span>
           </div>
-          <div class="mt-4">
-            <div class="font-display text-xl font-bold leading-tight">Kehidupan</div>
-            <div class="text-[11px] font-semibold text-white/90 mt-0.5">Burnout, AI & 2027</div>
+          <div>
+            <div class="cat-name">Kehidupan</div>
+            <div class="cat-desc">Burnout, AI & 2027</div>
           </div>
         </button>
 
-        <!-- Sosial -->
         <button class="cat-card cat-sosial" data-cat="sosial">
-          <div class="flex items-start justify-between w-full">
-            <span class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🌿</span>
-            <span class="text-[11px] font-extrabold bg-white/25 px-2.5 py-1 rounded-full" id="prog-sosial">0 / 150</span>
+          <div class="cat-top">
+            <span class="cat-emoji-box">🌿</span>
+            <span class="cat-count" id="prog-sosial">0 / 150</span>
           </div>
-          <div class="mt-4">
-            <div class="font-display text-xl font-bold leading-tight">Sosial</div>
-            <div class="text-[11px] font-semibold text-white/90 mt-0.5">FOMO, circle & baterai</div>
+          <div>
+            <div class="cat-name">Sosial</div>
+            <div class="cat-desc">FOMO, circle & baterai</div>
           </div>
         </button>
       </div>
 
-      <!-- Footer menu -->
-      <div class="mt-4 flex flex-col items-center gap-2.5">
-        <button id="btnResetAll" class="btn-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 hover:bg-white text-slate-600 text-xs font-bold border border-slate-200/80 shadow-sm">
-          🔄 Reset Semua Progres
-        </button>
-        <p class="text-[11px] font-semibold text-slate-500">
-          Progres tersimpan otomatis • Kartu acak tanpa berulang
-        </p>
+      <div class="menu-footer">
+        <button id="btnResetAll" class="btn-3d reset-pill">🔄 Reset Semua Progres</button>
+        <p class="tiny-note">Progres tersimpan otomatis di HP • Acak tanpa berulang</p>
       </div>
     </main>
 
-    <!-- ==================== LAYAR 2: PERMAINAN KARTU ==================== -->
-    <section id="screenGame" class="screen hidden-screen justify-between">
-      <!-- Header -->
-      <div class="flex items-center justify-between gap-2">
-        <button id="btnBackMenu" class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white border-2 border-slate-100 shadow-md text-slate-700 font-extrabold text-xs">
-          ← Menu
-        </button>
-
-        <div id="catBadge" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-white font-display font-bold text-sm shadow-md">
+    <!-- LAYAR 2: PERMAINAN KARTU -->
+    <section id="screenGame" class="screen hidden-screen">
+      <div class="row-between">
+        <button id="btnBackMenu" class="btn-3d nav-btn">← Menu</button>
+        <div id="catBadge" class="cat-pill-header">
           <span id="catEmoji">🏡</span>
           <span id="catTitle">Keluarga</span>
         </div>
-
-        <button id="btnSoundGame" aria-label="Suara" class="btn-3d w-10 h-10 rounded-2xl bg-white border-2 border-slate-100 shadow-md flex items-center justify-center text-base">
-          🔊
-        </button>
+        <button id="btnSoundGame" class="btn-3d icon-btn" aria-label="Toggle suara">🔊</button>
       </div>
-      <!-- Progress Bar -->
-      <div class="mt-3.5 px-1">
-        <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-1.5">
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
           <span id="progressLabel">1 / 150</span>
           <span id="percentLabel">1% selesai</span>
         </div>
-        <div class="w-full h-3 bg-white/75 rounded-full overflow-hidden p-0.5 shadow-inner">
-          <div id="progressBar" class="h-full rounded-full transition-all duration-500" style="width: 2%; background: var(--accent);"></div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width: 2%;"></div>
         </div>
       </div>
 
-      <!-- Tumpukan Kartu Pertanyaan (Langsung Muncul di Tengah) -->
       <div class="card-stage">
         <div class="card-back-2"></div>
         <div class="card-back-1"></div>
         <article id="questionCard" class="question-card" role="button" tabindex="0" aria-label="Tap untuk kartu berikutnya">
-          <div class="flex items-center justify-between">
-            <span id="cardTag" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-600">
-              EDISI 2026–2027
-            </span>
-            <span id="cardNumber" class="font-display font-bold text-slate-300 text-lg">#001</span>
+          <div class="card-head">
+            <span id="cardTag" class="card-tag">EDISI 2026–2027</span>
+            <span id="cardNumber" class="card-num">#001</span>
           </div>
-
-          <div class="my-auto py-8 text-center">
-            <p id="questionText" class="font-display text-[24px] leading-[1.38] font-semibold text-slate-800">
-              Memuat pertanyaan...
-            </p>
+          <div class="card-body">
+            <p id="questionText" class="question-text">Memuat pertanyaan...</p>
           </div>
-
-          <div class="pt-3 border-t-2 border-dashed border-slate-100 flex items-center justify-center gap-2 text-xs font-bold text-slate-400">
+          <div class="card-foot">
             <span>👆</span>
-            <span>Tap kartu untuk lanjut ngobrol</span>
+            <span>Tap kartu atau tombol di bawah</span>
           </div>
         </article>
       </div>
 
-      <!-- Tombol Utama Kartu Berikutnya + Acak Ulang Kategori -->
-      <div class="mt-2 flex flex-col gap-2.5">
-        <button id="btnNextCard" class="btn-3d w-full py-4 rounded-2xl text-white font-display font-bold text-lg shadow-lg flex items-center justify-center gap-2" style="background: var(--accent); box-shadow: 0 6px 0 var(--accent-dark), 0 12px 24px rgba(0,0,0,0.18);">
+      <div class="game-actions">
+        <button id="btnNextCard" class="btn-3d primary-btn">
           <span>Kartu Berikutnya</span>
           <span>→</span>
         </button>
-        <button id="btnResetCatBottom" class="btn-3d w-full py-2.5 rounded-2xl bg-white/85 text-slate-700 font-display font-bold text-xs border border-white shadow-sm flex items-center justify-center gap-1.5">
+        <button id="btnResetCat" class="btn-3d secondary-btn">
           <span>🔀</span>
-          <span>Acak Ulang Kategori</span>
+          <span>Acak Ulang Kategori Ini</span>
         </button>
       </div>
     </section>
 
-    <!-- ==================== LAYAR 3: KATEGORI SELESAI ==================== -->
-    <section id="screenDone" class="screen hidden-screen items-center justify-center text-center">
-      <div class="w-full max-w-[360px] bg-white rounded-[32px] p-7 border-4 border-white shadow-2xl">
-        <div class="text-6xl mb-3">🎉</div>
-        <h2 class="font-display text-3xl font-bold text-slate-900">Selesai!</h2>
-        <p id="doneSubtitle" class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">
-          Kalian sudah membuka semua 150 kartu di kategori ini. Semoga obrolannya bikin makin dekat!
-        </p>
-        <div class="mt-6 flex flex-col gap-3">
-          <button id="btnReplayCat" class="btn-3d w-full py-3.5 rounded-2xl text-white font-display font-bold text-base shadow-md" style="background: var(--accent); box-shadow: 0 5px 0 var(--accent-dark);">
-            🔀 Acak Ulang & Main Lagi
-          </button>
-          <button id="btnDoneMenu" class="btn-3d w-full py-3.5 rounded-2xl bg-slate-100 text-slate-700 font-display font-bold text-base">
-            ← Kembali ke Menu
-          </button>
+    <!-- LAYAR 3: KATEGORI SELESAI -->
+    <section id="screenDone" class="screen hidden-screen">
+      <div class="done-wrap">
+        <div class="done-box">
+          <div class="done-emoji">🎉</div>
+          <h2 class="done-title">Selesai!</h2>
+          <p id="doneSubtitle" class="done-desc">Kalian sudah membuka semua 150 kartu di kategori ini. Semoga obrolannya bikin makin dekat!</p>
+          <div class="game-actions">
+            <button id="btnReplayCat" class="btn-3d primary-btn">🔀 Acak Ulang &amp; Main Lagi</button>
+            <button id="btnDoneMenu" class="btn-3d secondary-btn">← Kembali ke Menu</button>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Modal Konfirmasi Reset -->
-  <div id="resetModal" class="modal-backdrop hidden">
+  <!-- MODAL KONFIRMASI KUSTOM -->
+  <div id="confirmModal" class="modal-backdrop hidden">
     <div class="modal-box">
-      <div class="text-4xl mb-2">🔄</div>
-      <h3 class="font-display text-xl font-bold text-slate-900">Reset Semua Progres?</h3>
-      <p class="text-xs font-semibold text-slate-500 mt-2 leading-relaxed">
-        Semua deck akan diacak ulang dari awal untuk keempat kategori.
-      </p>
-      <div class="mt-5 flex gap-2.5">
-        <button id="btnCancelReset" class="btn-3d flex-1 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm">
-          Batal
-        </button>
-        <button id="btnConfirmReset" class="btn-3d flex-1 py-3 rounded-2xl bg-rose-500 text-white font-bold text-sm shadow-md">
-          Ya, Reset
-        </button>
+      <div style="font-size: 40px;">🔄</div>
+      <h3 id="modalTitle" class="modal-title">Reset Progres?</h3>
+      <p id="modalDesc" class="modal-desc">Semua urutan kartu akan diacak ulang dari awal.</p>
+      <div class="modal-actions">
+        <button id="btnCancelModal" class="btn-3d modal-btn modal-cancel">Batal</button>
+        <button id="btnConfirmModal" class="btn-3d modal-btn modal-confirm">Ya, Reset</button>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. KONFIGURASI TEMA & METADATA KATEGORI
-    // =========================================================================
     const CATEGORY_META = {
       keluarga: {
         name: 'Keluarga',
@@ -494,7 +872,7 @@
         blob1: 'rgba(251, 146, 60, 0.28)',
         blob2: 'rgba(250, 204, 21, 0.26)',
         cardBorder: '#FDBA74',
-        badgeBg: 'linear-gradient(135deg, #FB923C, #F59E0B)'
+        badgeBg: 'linear-gradient(135deg, #FB923C, #F97316)'
       },
       pasangan: {
         name: 'Pasangan',
@@ -506,7 +884,7 @@
         blob1: 'rgba(244, 114, 182, 0.26)',
         blob2: 'rgba(251, 113, 133, 0.24)',
         cardBorder: '#F9A8D4',
-        badgeBg: 'linear-gradient(135deg, #FB7185, #EC4899)'
+        badgeBg: 'linear-gradient(135deg, #F472B6, #DB2777)'
       },
       kehidupan: {
         name: 'Kehidupan',
@@ -534,11 +912,8 @@
       }
     };
 
-    const STORAGE_KEY = 'obrolan_dua_edisi_2026_2027_v2_600';
+    const STORAGE_KEY = 'obrolan_dua_edisi_2026_2027_clean_v1';
 
-    // =========================================================================
-    // 2. BANK 600 PERTANYAAN UNIK (150 PER KATEGORI, DITULIS LANGSUNG)
-    // =========================================================================
     const QUESTION_BANKS = {
       keluarga: [
         "Sebagai generasi sandwich, batas bantu finansial ke keluarga yang menurutmu paling sehat itu sampai mana?",
@@ -1150,204 +1525,32 @@
       ]
     };
 
-    const STORAGE_KEY = 'obrolan_dua_2026_v2';
-
-    // =========================================================================
-    // 2. BANK PERTANYAAN KEKINIAN 2026/2027 (260 UNIK PER KATEGORI = 1.040 TOTAL)
-    // =========================================================================
-    function buildRichBank(coreQuestions, templates, targets) {
-      const result = [...coreQuestions];
-      for (let i = 0; i < templates.length; i++) {
-        const [prefix, suffix, tag] = templates[i];
-        const pool = targets[i % targets.length];
-        for (let j = 0; j < pool.length; j++) {
-          result.push({ t: `${prefix}${pool[j]}${suffix}`, tag });
-        }
-      }
-      const seen = new Set();
-      return result.filter(item => {
-        const key = item.t.toLowerCase().trim();
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      });
-    }
-
-    // --- KATEGORI 1: KELUARGA ---
-    const keluargaCore = [
-      { t: "Gimana caramu pasang boundary di grup WA keluarga tanpa dicap anak durhaka?", tag: "BOUNDARY" },
-      { t: "Menurutmu, batas sehat bantu finansial keluarga di posisi sandwich generation itu di mana?", tag: "SANDWICH GEN" },
-      { t: "Apa satu luka inner child yang pelan-pelan mulai kamu sembuhkan tanpa menyalahkan orang tua?", tag: "INNER CHILD" },
-      { t: "Di akhir 2026 ini, momen kumpul keluarga mana yang paling bikin kamu bersyukur?", tag: "REFLEKSI 2026" },
-      { t: "Kalau kamu bikin tradisi keluarga baru mulai 2027, tradisi apa yang pengin dimulai?", tag: "TRADISI 2027" },
-      { t: "Sejauh mana keluargamu terbuka buat bahas kesehatan mental tanpa langsung bilang 'kurang ibadah'?", tag: "MENTAL HEALTH" },
-      { t: "Gimana reaksimu kalau dibandingin sama sepupu yang kelihatan lebih sukses di medsos?", tag: "EKSPEKTASI" },
-      { t: "Kebiasaan digital orang tua apa di rumah yang paling sering bikin kamu ketawa sendiri?", tag: "HUMOR" },
-      { t: "Lebih milih mudik/kumpul besar yang ramai atau liburan kecil yang tenang bareng keluarga inti?", tag: "PILIHAN" },
-      { t: "Uang di keluargamu dulu dianggap topik yang santai atau justru tabu buat dibahas?", tag: "UANG" },
-      { t: "Hal kecil apa yang bikin kamu sadar kalau orang tuamu juga baru pertama kali hidup?", tag: "EMPATI" },
-      { t: "Pernah nggak kamu harus pura-pura baik-baik aja di rumah supaya orang tua nggak khawatir?", tag: "JUJUR" },
-      { t: "Gaya parenting orang tuamu dulu yang mana yang pasti kamu pertahankan, dan mana yang mau diubah?", tag: "PARENTING" },
-      { t: "Kalau keluarga besar lagi ikut campur soal rencana hidupmu, jurus paling halusmu buat nolak apa?", tag: "BOUNDARY" },
-      { t: "Siapa di keluargamu yang paling sering jadi 'penyelamat suasana' pas situasi lagi canggung?", tag: "DINAMIKA" },
-      { t: "Momen akhir tahun apa bareng keluarga yang nggak pernah gagal bikin kamu kangen rumah?", tag: "NOSTALGIA" },
-      { t: "Gimana cara kamu ngajarin orang tua soal berita hoaks atau penipuan AI tanpa bikin mereka tersinggung?", tag: "ERA DIGITAL" },
-      { t: "Apakah menurutmu anak wajib tahu kondisi utang atau masalah finansial orang tua?", tag: "FINANSIAL" },
-      { t: "Kalimat sederhana apa dari orang tua yang diam-diam paling menenangkan buatmu?", tag: "HANGAT" },
-      { t: "Andai kamu bisa ngajak orang tuamu ngobrol dari hati ke hati selama 1 jam tanpa gangguan HP, kamu mau bahas apa?", tag: "SKENARIO" }
-    ];
-
-    const keluargaTopics = [
-      ["ekspektasi soal kapan nikah di acara keluarga", "aturan tidak tertulis di rumahmu", "cara keluarga menghadapi perbedaan generasi", "kebiasaan kirim stiker dan broadcast di grup WA", "pembagian peran antara anak laki-laki dan perempuan", "cara keluarga bicara soal kegagalan karier", "kebiasaan membandingkan pencapaian saudara", "momen libur akhir tahun di rumah", "cara meminta maaf di keluargamu", "kebiasaan makan bareng tanpa main HP"],
-      ["batas privasi kamar dan barang pribadi", "cara orang tua mengelola stres harian", "transparansi soal penghasilan di depan keluarga", "membantu biaya hidup orang tua di 2027", "gaya komunikasi pas lagi ada konflik di rumah", "ekspektasi keluarga soal pekerjaan stabil", "kebiasaan menyembunyikan masalah biar rumah tenang", "cara keluarga merayakan kabar baik", "momen saat kamu pertama kali merasa benar-benar dewasa di rumah", "tanggung jawab anak sulung, tengah, atau bungsu"],
-      ["mitos atau hoaks yang sering nyebar di grup keluarga", "kebiasaan foto-foto tiap kumpul keluarga", "cara menghadapi komentar soal bentuk tubuh dari kerabat", "aturan pinjam-meminjam uang dengan saudara", "keseimbangan waktu antara keluarga besar dan pasangan", "kebiasaan menunda obrolan penting di rumah", "rasa bersalah saat harus menolak permintaan orang tua", "cara keluarga menyambut tamu mendadak", "nilai kerja keras yang diwariskan di rumah", "kebiasaan akhir pekan paling khas di keluargamu"],
-      ["perbedaan gaya hidupmu dengan orang tua", "topik politik atau gosip di meja makan", "cara keluarga merespons keputusan berisiko", "pentingnya validasi emosi di rumah", "momen paling lucu bareng saudara kandung", "hal yang bikin kamu betah berlama-lama di rumah", "alasan kamu kadang butuh jarak sehat dari keluarga", "mimpi orang tua yang pernah mereka tunda", "cara menghargai usaha kecil orang tua", "kebiasaan baru yang ingin kamu bawa ke rumah di 2027"]
-    ];
-
-    const keluargaTemplates = [
-      ["Jujur deh, soal ", ", reaksimu biasanya gimana?", "JUJUR"],
-      ["Dari skala 1–10, seberapa sehat menurutmu dinamika keluargamu soal ", "?", "SKALA"],
-      ["Apa satu batasan halus yang paling pengin kamu terapkan terkait ", " di 2027?", "BOUNDARY"],
-      ["Cerita dong satu momen paling berkesan atau lucu soal ", " di keluargamu.", "CERITA"],
-      ["Menurutmu, gimana ", " ikut membentuk cara kamu memandang hubungan sekarang?", "REFLEKSI"],
-      ["Andai keluargamu mau jujur-jujuran sekali aja soal ", ", kira-kira bakal gimana?", "SKENARIO"]
-    ];
-
-    // --- KATEGORI 2: PASANGAN ---
-    const pasanganCore = [
-      { t: "Menurutmu, curhat masalah hubungan ke AI atau chatbot itu termasuk wajar atau agak red flag?", tag: "AI & CINTA" },
-      { t: "Di era medsos 2026 ini, batas 'micro-cheating' versi kamu itu mulai dari hal apa?", tag: "MEDSOS" },
-      { t: "Apa satu 'beige flag' (kebiasaan aneh tapi nggak bahaya) punyaku yang paling bikin kamu senyum?", tag: "BEIGE FLAG" },
-      { t: "Lebih milih kencan digital detox (HP disimpan 3 jam) atau foto-foto estetik buat di-post?", tag: "DIGITAL DETOX" },
-      { t: "Kalau kita beda pendapat soal split bill vs saling traktir, aturan paling adil versi kamu gimana?", tag: "FINANSIAL" },
-      { t: "Apa 'green flag' kecil yang dulu nggak kamu sadari tapi sekarang bikin kamu makin yakin?", tag: "GREEN FLAG" },
-      { t: "Menurutmu, perlu nggak sih saling tahu password HP atau cukup saling percaya aja?", tag: "PRIVASI" },
-      { t: "Gimana cara kamu tahu kalau kita berdua lagi butuh 'quality time' bukan cuma duduk sebelahan sambil scroll HP?", tag: "QUALITY TIME" },
-      { t: "Resolusi konyol atau seru apa yang wajib banget kita cobain bareng di tahun 2027?", tag: "TARGET 2027" },
-      { t: "Momen paling receh di tahun 2026 yang bikin kamu ketawa sampai susah napas bareng aku apa?", tag: "MEMORI 2026" },
-      { t: "Kalau kita lagi sama-sama burnout kerja, cara healing berdua paling efektif versi kamu apa?", tag: "HEALING" },
-      { t: "Kebiasaan belanja impulsif atau checkout tanggal kembar mana yang paling sering kita lakuin?", tag: "HUMOR" },
-      { t: "Hal apa di luar urusan romantis yang bikin kamu kagum sama caraku menghadapi masalah?", tag: "KAGUM" },
-      { t: "Kalau algoritma medsosmu direkam buat ngenalin dirimu, kira-kira FYP-mu isinya apa aja?", tag: "TREN 2026" },
-      { t: "Saat salah satu dari kita lagi gengsi minta maaf, trik paling ampuh buat mencairkan suasana apa?", tag: "EGO" },
-      { t: "Lebih milih liburan dadakan low-budget tapi seru atau rencana rapi setahun sekali yang mewah?", tag: "PILIHAN" },
-      { t: "Apakah stalking mantan atau orang lama di medsos itu hal yang wajar atau perlu dibatasi?", tag: "JUJUR" },
-      { t: "Tanda-tanda kecil apa dariku yang langsung bikin kamu ngeh kalau aku lagi capek banget?", tag: "PEKA" },
-      { t: "Kalau kita harus buka usaha sampingan bareng di 2027, ide bisnis apa yang paling cocok?", tag: "SKENARIO" },
-      { t: "Cerita dong satu inside joke kita yang orang lain nggak bakal ngerti kalau diceritain.", tag: "INSIDE JOKE" }
-    ];
-
-    const pasanganTopics = [
-      ["gaya chatting dan kecepatan balas pesan", "posting foto bareng vs hubungan private", "cara kita mengatur pengeluaran kencan", "reaksi saat rencana akhir pekan mendadak batal", "kebiasaan masing-masing saat lagi moody", "aturan main soal me-time tanpa diganggu", "cara kita memilih tempat makan tiap bingung", "kebiasaan scroll HP sebelum tidur", "cara kita merayakan pencapaian kecil", "gaya humor receh yang sering kita lempar"],
-      ["penggunaan AI buat bikin pesan atau kado", "etika berteman dekat dengan lawan jenis", "cara kita menghadapi kritik satu sama lain", "kebiasaan menunda obrolan yang agak berat", "ekspektasi soal kebersihan dan kerapian", "gaya liburan impian di tahun 2027", "cara kita saling menyemangati pas lagi down", "reaksi kita saat salah satu lagi panik", "kebiasaan belanja barang lucu yang nggak penting", "momen paling canggung di awal kenal"],
-      ["batas bercanda yang nggak boleh dilewati", "cara kita menenangkan ego pas debat kecil", "kebiasaan begadang bareng cuma buat ngobrol random", "cara kita menyimpan kenangan selain di galeri HP", "selera musik atau film yang paling bertolak belakang", "kebiasaan bangun pagi atau susah dibangunkan", "cara kita menyikapi komentar orang luar soal hubungan", "prioritas nabung bareng vs menikmati hidup sekarang", "kebiasaan saat sakit dan butuh dirawat", "kegiatan baru yang belum pernah kita coba"],
-      ["bahasa kasih paling simpel tanpa keluar uang", "aturan main saat kumpul bareng circle masing-masing", "cara kita menghadapi rasa bosan dalam rutinitas", "kebiasaan lupa menaruh barang penting", "cara kita minta tolong tanpa terdengar menuntut", "ekspektasi soal masa depan 3 tahun ke depan", "momen spontan yang ternyata jadi favorit", "cara kita menghargai ruang privasi", "tanda kecil kalau kita butuh ngobrol serius", "hal paling sederhana yang bikin kamu betah di dekatku"]
-    ];
-
-    const pasanganTemplates = [
-      ["Di 2026 ini, menurutmu ", " itu termasuk green flag, beige flag, atau red flag?", "FLAG CHECK"],
-      ["Kalau kita bikin kesepakatan santai soal ", " buat 2027, isinya apa?", "KESEPAKATAN"],
-      ["Jujur ya, hal paling lucu atau absurd dari kita soal ", " itu apa?", "HUMOR"],
-      ["Dari skala 1–10, seberapa kompak kita kalau udah berurusan sama ", "?", "SKALA"],
-      ["Cerita dong satu momen yang paling kamu ingat soal ", ".", "CERITA"],
-      ["Apa satu hal kecil dari ", " yang diam-diam paling kamu syukuri?", "APRESIASI"]
-    ];
-
-    // --- KATEGORI 3: KEHIDUPAN ---
-    const kehidupanCore = [
-      { t: "Di akhir 2026 ini, apa satu pencapaian 'tenang' yang nggak pernah kamu pamerin di medsos?", tag: "REFLEKSI 2026" },
-      { t: "Seberapa besar pengaruh AI dalam cara kamu kerja atau ngambil keputusan sehari-hari sekarang?", tag: "ERA AI" },
-      { t: "Pernah nggak kamu kepikiran buat 'quiet quitting' atau banting setir demi kewarasan mental?", tag: "KARIER" },
-      { t: "Satu kebiasaan toxic dari 2026 yang wajib banget kamu tinggalin sebelum masuk 2027 apa?", tag: "DETOKS 2027" },
-      { t: "Resolusi 2027 versi paling realistis dan nggak muluk-muluk buat kamu itu apa?", tag: "TARGET 2027" },
-      { t: "Definisi 'hidup cukup' dan sukses versi kamu sendiri sekarang jauh beda nggak dari standar medsos?", tag: "SUKSES" },
-      { t: "Hal kecil apa yang paling cepat bikin kamu ngerasa burnout belakangan ini?", tag: "BURNOUT" },
-      { t: "Lebih milih gaji gede tapi pikiran penuh 24 jam, atau cukup tapi bisa tidur nyenyak tiap malam?", tag: "PILIHAN" },
-      { t: "Kapan terakhir kali kamu beneran merasa JOMO (senang ketinggalan tren) daripada FOMO?", tag: "JOMO" },
-      { t: "Apa ketakutan paling nyata tentang masa depan 5 tahun ke depan yang jarang kamu ucapin?", tag: "JUJUR" },
-      { t: "Kalau hidupmu sepanjang 2026 dijadikan judul film atau playlist, kira-kira judulnya apa?", tag: "SERU" },
-      { t: "Skill baru non-digital apa yang pengin banget kamu kuasai di 2027?", tag: "SKILL BARU" },
-      { t: "Apa tanda paling jelas kalau mentalmu udah kasih kode 'tolong istirahat sebentar'?", tag: "MENTAL HEALTH" },
-      { t: "Hal paling receh apa yang ternyata bikin hidupmu tahun ini terasa jauh lebih ringan?", tag: "SYUKUR" },
-      { t: "Kalau kamu bisa menghapus satu jenis notifikasi dari hidupmu selamanya, kamu hapus yang mana?", tag: "DIGITAL" },
-      { t: "Pengeluaran 'healing' mana di 2026 yang paling worth it, dan mana yang paling kamu sesali?", tag: "FINANSIAL" },
-      { t: "Apa satu keputusan berisiko yang akhirnya kamu syukuri karena berani ambil?", tag: "KEBERANIAN" },
-      { t: "Bagaimana caramu membedakan antara 'butuh istirahat' dan 'cuma lagi menunda'?", tag: "DISIPLIN" },
-      { t: "Versi dirimu awal 2026 bakal paling bangga kalau lihat perubahanmu yang mana hari ini?", tag: "TUMBUH" },
-      { t: "Kalau nggak perlu mikirin uang atau validasi orang lain, hari-harimu bakal diisi apa?", tag: "SKENARIO" }
-    ];
-
-    const kehidupanTopics = [
-      ["ketergantungan pada algoritma dan AI", "mengelola burnout dan kelelahan mental", "membangun dana darurat dan investasi santai", "menghadapi quarter-life atau transisi usia", "menjaga jam tidur di tengah kesibukan", "memilih antara ambisi dan ketenangan", "mengurangi screen time sebelum tidur", "menerima kegagalan tanpa menghakimi diri", "menghadapi tekanan standar sukses di medsos", "membangun rutinitas pagi yang realistis"],
-      ["gaya hidup slow living di kota yang serba cepat", "menentukan kapan harus berhenti atau lanjut", "mengatur pengeluaran gaya hidup vs kebutuhan", "rasa takut tertinggal dari teman sebaya", "menemukan hobi yang nggak harus jadi duit", "berani bilang cukup pada pekerjaan", "menjaga kesehatan fisik di sela rutinitas", "cara memproses emosi sedih dengan sehat", "mengubah pola pikir serba buru-buru", "menghargai kemajuan kecil tiap minggu"],
-      ["kebiasaan Doomscrolling tengah malam", "ekspektasi diri sendiri yang kadang terlalu tinggi", "cara memilih informasi biar nggak gampang cemas", "mencari tujuan hidup yang terasa autentik", "memulai ulang dari nol tanpa malu", "mengelola stres finansial di ekonomi sekarang", "keberanian mencoba hal yang belum pernah dicoba", "menjaga fokus di era konten serba pendek", "memaafkan versi dirimu di masa lalu", "membuat rencana 2027 yang fleksibel"],
-      ["keseimbangan antara kerja keras dan menikmati hidup", "kebiasaan membandingkan jalan hidup", "cara menemukan ketenangan di hari yang kacau", "pentingnya konsistensi dibanding motivasi sesaat", "belajar bilang tidak pada hal yang menguras energi", "menjaga rasa ingin tahu tetap hidup", "arti kemandirian di usia sekarang", "momen hening tanpa gangguan layar", "pelajaran terberat sepanjang 2026", "harapan paling tulus buat dirimu di 2027"]
-    ];
-
-    const kehidupanTemplates = [
-      ["Di fase hidupmu akhir 2026 ini, gimana kamu menyikapi ", "?", "REFLEKSI"],
-      ["Apa pelajaran paling ngena yang kamu dapat dari ", "?", "PELAJARAN"],
-      ["Kalau kamu boleh kasih nilai 1–10 buat dirimu soal ", ", berapa nilainya?", "EVALUASI"],
-      ["Apa satu langkah kecil buat memperbaiki ", " mulai awal 2027?", "AKSI 2027"],
-      ["Menurutmu, kenapa ya banyak orang sekarang kesulitan menghadapi ", "?", "PANDANGAN"],
-      ["Ceritakan satu pengalaman nyata yang paling mengubah caramu memandang ", ".", "CERITA"]
-    ];
-
-    // --- KATEGORI 4: SOSIAL ---
-    const sosialCore = [
-      { t: "Gimana pendapatmu soal 'low-maintenance friendship'—jarang chat tapi tiap ketemu langsung nyambung?", tag: "PERTEMANAN" },
-      { t: "Kapan biasanya social battery-mu langsung drop dari 100% ke 5% pas lagi nongkrong?", tag: "SOCIAL BATTERY" },
-      { t: "Menurutmu, oversharing di 'Close Friends' itu bentuk kejujuran atau justru berisiko?", tag: "MEDSOS" },
-      { t: "Gimana cara paling sopan buat nolak ajakan nongkrong karena cuma pengin rebahan di rumah?", tag: "BOUNDARY" },
-      { t: "Di era 2026 ini, cancel culture menurutmu lebih banyak ngasih efek jera atau malah terlalu kejam?", tag: "TREN 2026" },
-      { t: "Apa tanda paling jelas kalau seseorang di circle-mu cuma 'teman musiman'?", tag: "CIRCLE" },
-      { t: "Lebih milih punya 2 teman super tulus atau koneksi luas tapi hubungannya tipis-tipis?", tag: "PILIHAN" },
-      { t: "Pernah nggak kamu ngerasa makin dewasa, daftar orang yang bisa diajak curhat jujur makin sedikit?", tag: "DEWASA" },
-      { t: "Kebaikan random apa dari orang asing yang paling bikin kamu terharu tahun ini?", tag: "EMPATI" },
-      { t: "Etika apa yang paling bikin kamu ilfeel saat ketemu teman yang sibuk main HP terus?", tag: "ETIKA" },
-      { t: "Menurutmu, apakah wajar kalau kita pelan-pelan ghosting pertemanan yang udah nggak sehat?", tag: "DINAMIKA" },
-      { t: "Tipe konten atau obrolan apa di tongkrongan yang paling cepat bikin kamu capek sendiri?", tag: "OBROLAN" },
-      { t: "Gimana cara kamu menjaga privasi supaya nggak semua kehidupan pribadimu jadi konsumsi publik?", tag: "PRIVASI" },
-      { t: "Apa kesan pertama yang paling sering salah ditebak orang lain waktu baru kenal kamu?", tag: "KESAN" },
-      { t: "Lebih nyaman ngobrol panjang lewat voice note, ketemu langsung, atau chat singkat?", tag: "KOMUNIKASI" },
-      { t: "Pernah nggak kamu merasa iri sebentar sama pencapaian teman, terus gimana cara ngatasinnya?", tag: "JUJUR" },
-      { t: "Kalau ada teman yang selalu datang cuma pas butuh bantuan atau pinjam uang, batasmu gimana?", tag: "BOUNDARY" },
-      { t: "Lingkungan atau komunitas positif apa yang pengin banget kamu temuin di 2027?", tag: "KOMUNITAS 2027" },
-      { t: "Menurutmu, kenapa orang zaman sekarang makin susah buat bikin pertemanan baru setelah lulus?", tag: "REFLEKSI" },
-      { t: "Satu hal apa yang bikin kamu langsung merasa 'aman' dan diterima di suatu kelompok?", tag: "NYAMAN" }
-    ];
-
-    const sosialTopics = [
-      ["menjaga pertemanan low-maintenance", "mengisi ulang social battery setelah acara ramai", "batas berbagi cerita di fitur Close Friends", "menolak ajakan nongkrong tanpa rasa bersalah", "menghadapi teman yang hobi ghosting", "etika pinjam-meminjam uang antar teman", "berteman dengan orang yang beda frekuensi", "menjaga rahasia yang dipercayakan teman", "cara memulai obrolan dengan orang baru", "menghadapi gosip di lingkungan kerja atau circle"],
-      ["budaya pamer tipis-tipis di media sosial", "cara menanggapi teman yang suka membandingkan", "menemukan circle baru yang suportif di 2027", "etika membalas pesan di luar jam kerja", "perbedaan teman curhat vs teman seru-seruan", "menghadapi salah paham di grup chat", "pentingnya jadi pendengar tanpa menghakimi", "mengelola FOMO saat lihat teman liburan", "cara pamit pulang lebih awal dari nongkrong", "menghargai perbedaan pendapat di tongkrongan"],
-      ["dampak konten viral pada cara orang berteman", "kebiasaan memposting foto teman tanpa izin", "membangun koneksi profesional yang nggak kaku", "menghadapi orang yang terlalu mendominasi obrolan", "cara merayakan keberhasilan teman dengan tulus", "menjaga komunikasi dengan sahabat beda kota", "mengatasi rasa canggung di pertemuan besar", "batas bercanda yang mulai menyakitkan", "cara minta maaf yang tulus ke teman", "mengapa pertemanan bisa renggang tanpa konflik"],
-      ["peran komunitas hobi di dunia nyata", "cara mengenali pertemanan yang satu arah", "menjaga energi positif di ruang digital", "menjadi diri sendiri di tengah tuntutan circle", "keseimbangan antara waktu sendiri dan bersosialisasi", "cara menghadapi teman yang selalu pesimis", "etika mengkritik orang lain di dunia maya", "arti loyalitas dalam pertemanan modern", "momen sederhana yang mempererat persahabatan", "resolusi sosial yang ingin kamu capai di 2027"]
-    ];
-
-    const sosialTemplates = [
-      ["Menurut pengalamanmu, bagian paling tricky dari ", " itu apa?", "OBROLAN"],
-      ["Di 2026 ini, kamu tim santai atau tim tegas soal ", "?", "GAYA SOSIAL"],
-      ["Seberapa penting menurutmu batas sehat dalam ", "?", "BOUNDARY"],
-      ["Kalau teman dekatmu lagi kesulitan soal ", ", biasanya responmu gimana?", "EMPATI"],
-      ["Apa opini jujurmu yang mungkin agak beda soal ", "?", "OPINI"],
-      ["Pernah nggak punya cerita seru atau pelajaran penting dari ", "?", "CERITA"]
-    ];
-
-    const QUESTION_BANKS = {
-      keluarga: buildRichBank(keluargaCore, keluargaTemplates, keluargaTopics).slice(0, 260),
-      pasangan: buildRichBank(pasanganCore, pasanganTemplates, pasanganTopics).slice(0, 260),
-      kehidupan: buildRichBank(kehidupanCore, kehidupanTemplates, kehidupanTopics).slice(0, 260),
-      sosial: buildRichBank(sosialCore, sosialTemplates, sosialTopics).slice(0, 260)
-    };
-
-    // =========================================================================
-    // 3. STATE, AUDIO (WEB AUDIO API), FISHER-YATES SHUFFLE & LOCALSTORAGE
-    // =========================================================================
     let soundEnabled = true;
     let audioCtx = null;
     let currentCategory = null;
     let isAnimating = false;
+    let modalMode = null;
     let progressState = {};
+
+    const screenMenu = document.getElementById('screenMenu');
+    const screenGame = document.getElementById('screenGame');
+    const screenDone = document.getElementById('screenDone');
+    const questionCard = document.getElementById('questionCard');
+    const questionText = document.getElementById('questionText');
+    const cardTag = document.getElementById('cardTag');
+    const cardNumber = document.getElementById('cardNumber');
+    const btnNextCard = document.getElementById('btnNextCard');
+    const progressBar = document.getElementById('progressBar');
+    const progressLabel = document.getElementById('progressLabel');
+    const percentLabel = document.getElementById('percentLabel');
+    const catBadge = document.getElementById('catBadge');
+    const catEmoji = document.getElementById('catEmoji');
+    const catTitle = document.getElementById('catTitle');
+    const btnSoundMenu = document.getElementById('btnSoundMenu');
+    const btnSoundGame = document.getElementById('btnSoundGame');
+    const confirmModal = document.getElementById('confirmModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
 
     function initAudio() {
       if (!audioCtx) {
@@ -1446,27 +1649,6 @@
       } catch (e) {}
     }
 
-    // =========================================================================
-    // 4. DOM & UI HELPERS
-    // =========================================================================
-    const screenMenu = document.getElementById('screenMenu');
-    const screenGame = document.getElementById('screenGame');
-    const screenDone = document.getElementById('screenDone');
-    const questionCard = document.getElementById('questionCard');
-    const questionText = document.getElementById('questionText');
-    const cardTag = document.getElementById('cardTag');
-    const cardNumber = document.getElementById('cardNumber');
-    const btnNextCard = document.getElementById('btnNextCard');
-    const progressBar = document.getElementById('progressBar');
-    const progressLabel = document.getElementById('progressLabel');
-    const percentLabel = document.getElementById('percentLabel');
-    const catBadge = document.getElementById('catBadge');
-    const catEmoji = document.getElementById('catEmoji');
-    const catTitle = document.getElementById('catTitle');
-    const btnSoundMenu = document.getElementById('btnSoundMenu');
-    const btnSoundGame = document.getElementById('btnSoundGame');
-    const resetModal = document.getElementById('resetModal');
-
     function applyTheme(cat) {
       const m = CATEGORY_META[cat] || CATEGORY_META.keluarga;
       const root = document.documentElement.style;
@@ -1483,22 +1665,27 @@
       catTitle.textContent = m.name;
 
       btnNextCard.style.background = m.accent;
-      btnNextCard.style.boxShadow = `0 6px 0 ${m.accentDark}, 0 12px 24px rgba(0,0,0,0.18)`;
+      btnNextCard.style.boxShadow = `0 6px 0 ${m.accentDark}, 0 12px 24px rgba(15, 23, 42, 0.16)`;
     }
 
     function updateMenuCounters() {
       Object.keys(CATEGORY_META).forEach(cat => {
-        const state = progressState[cat];
-        const remaining = Math.max(0, state.deck.length - state.cursor);
-        const badge = document.getElementById(`badge-${cat}`);
-        const sub = document.getElementById(`sub-${cat}`);
-        if (badge) badge.textContent = remaining;
-        if (sub) sub.textContent = remaining === 0 ? 'Selesai! Tap ulang' : `${remaining} kartu tersisa`;
+        const st = progressState[cat];
+        const total = st.deck.length;
+        const done = Math.min(st.cursor, total);
+        const el = document.getElementById(`prog-${cat}`);
+        if (el) el.textContent = `${done} / ${total}`;
       });
     }
 
+    function updateSoundIcons() {
+      const icon = soundEnabled ? '🔊' : '🔇';
+      btnSoundMenu.textContent = icon;
+      btnSoundGame.textContent = icon;
+    }
+
     function spawnConfetti(count = 14) {
-      const colors = ['#F97316', '#EC4899', '#10B981', '#7C3AED', '#FACC15', '#38BDF8'];
+      const colors = ['#F97316', '#EC4899', '#10B981', '#8B5CF6', '#FACC15', '#38BDF8'];
       const originX = window.innerWidth / 2;
       const originY = window.innerHeight * 0.45;
       for (let i = 0; i < count; i++) {
@@ -1508,12 +1695,12 @@
         el.style.top = `${originY}px`;
         el.style.background = colors[i % colors.length];
         const angle = Math.random() * Math.PI * 2;
-        const dist = 70 + Math.random() * 140;
+        const dist = 65 + Math.random() * 140;
         el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
         el.style.setProperty('--dy', `${Math.sin(angle) * dist + 40}px`);
         el.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1150);
+        setTimeout(() => el.remove(), 1100);
       }
     }
 
@@ -1541,7 +1728,7 @@
       percentLabel.textContent = `${pct}% selesai`;
       progressBar.style.width = `${Math.max(2, pct)}%`;
 
-      cardTag.textContent = 'EDISI 2026–2027';
+      cardTag.textContent = `${CATEGORY_META[currentCategory].name.toUpperCase()} • 2026–2027`;
       cardNumber.textContent = `#${String(displayNum).padStart(3, '0')}`;
       questionText.textContent = qText;
 
@@ -1556,35 +1743,7 @@
       if (!CATEGORY_META[cat]) return;
       currentCategory = cat;
       applyTheme(cat);
-    function updateMenuCounters() {
-      Object.keys(CATEGORY_META).forEach(cat => {
-        const st = progressState[cat];
-        const total = st.deck.length;
-        const done = Math.min(st.cursor, total);
-        const el = document.getElementById(`prog-${cat}`);
-        if (el) el.textContent = `${done} / ${total}`;
-      });
-    }
-    }
-
-    function advanceCard() {
-      if (isAnimating || !currentCategory) return;
-      isAnimating = true;
-      playSound('next');
-
-      questionCard.classList.remove('card-enter');
-      questionCard.classList.add('card-exit');
-
-      setTimeout(() => {
-        progressState[currentCategory].cursor += 1;
-        saveProgress();
-        if (progressState[currentCategory].cursor % 5 === 0) {
-          spawnConfetti(12);
-        }
-        renderCurrentCard(true);
-        isAnimating = false;
-      }, 290);
-    }
+      playSound('pop');
       showScreen(screenGame);
       renderCurrentCard(true);
     }
@@ -1605,21 +1764,16 @@
         }
         renderCurrentCard(true);
         isAnimating = false;
-    document.getElementById('btnResetCat').addEventListener('click', () => {
-      playSound('pop');
-      modalMode = 'category';
-      modalTitle.textContent = `Reset ${CATEGORY_META[currentCategory].name}?`;
-      modalDesc.textContent = 'Progres kategori ini akan dikembalikan ke 0 / 150 dan diacak ulang.';
-      confirmModal.classList.remove('hidden');
+      }, 270);
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.cat-card').forEach(btn => {
+      btn.addEventListener('click', () => openCategory(btn.dataset.cat));
     });
 
-    document.getElementById('btnResetCatBottom').addEventListener('click', () => {
-      playSound('pop');
-      modalMode = 'category';
-      modalTitle.textContent = `Acak Ulang ${CATEGORY_META[currentCategory].name}?`;
-      modalDesc.textContent = 'Urutan kartu kategori ini akan diacak ulang dari 0 / 150.';
-      confirmModal.classList.remove('hidden');
-    });
+    btnNextCard.addEventListener('click', advanceCard);
+    questionCard.addEventListener('click', advanceCard);
 
     document.getElementById('btnBackMenu').addEventListener('click', () => {
       playSound('pop');
@@ -1641,11 +1795,8 @@
       renderCurrentCard(true);
     });
 
-    btnNextCard.addEventListener('click', advanceCard);
-    questionCard.addEventListener('click', advanceCard);
-
-    [btnSoundMenu, btnSoundGame].forEach(b => {
-      b.addEventListener('click', () => {
+    [btnSoundMenu, btnSoundGame].forEach(btn => {
+      btn.addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         updateSoundIcons();
         if (soundEnabled) playSound('pop');
@@ -1654,25 +1805,45 @@
 
     document.getElementById('btnResetAll').addEventListener('click', () => {
       playSound('pop');
-      resetModal.classList.remove('hidden');
+      modalMode = 'all';
+      modalTitle.textContent = 'Reset Semua Progres?';
+      modalDesc.textContent = 'Keempat kategori akan dikembalikan ke 0 / 150 dan diacak ulang dari awal.';
+      confirmModal.classList.remove('hidden');
     });
 
-    document.getElementById('btnCancelReset').addEventListener('click', () => {
-      resetModal.classList.add('hidden');
+    document.getElementById('btnResetCat').addEventListener('click', () => {
+      playSound('pop');
+      modalMode = 'category';
+      modalTitle.textContent = `Acak Ulang ${CATEGORY_META[currentCategory].name}?`;
+      modalDesc.textContent = 'Urutan 150 kartu di kategori ini akan diacak ulang dari awal.';
+      confirmModal.classList.remove('hidden');
     });
 
-    document.getElementById('btnConfirmReset').addEventListener('click', () => {
-      Object.keys(CATEGORY_META).forEach(cat => {
-        progressState[cat] = createFreshCategoryState(cat);
-      });
-      saveProgress();
-      updateMenuCounters();
-      resetModal.classList.add('hidden');
-      playSound('win');
-      spawnConfetti(16);
+    document.getElementById('btnCancelModal').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      modalMode = null;
     });
 
-    // Inisialisasi awal
+    document.getElementById('btnConfirmModal').addEventListener('click', () => {
+      if (modalMode === 'all') {
+        Object.keys(CATEGORY_META).forEach(cat => {
+          progressState[cat] = createFreshCategoryState(cat);
+        });
+        saveProgress();
+        updateMenuCounters();
+        playSound('win');
+        spawnConfetti(18);
+      } else if (modalMode === 'category' && currentCategory) {
+        progressState[currentCategory] = createFreshCategoryState(currentCategory);
+        saveProgress();
+        renderCurrentCard(true);
+        playSound('win');
+        spawnConfetti(14);
+      }
+      confirmModal.classList.add('hidden');
+      modalMode = null;
+    });
+
     loadProgress();
     updateMenuCounters();
     updateSoundIcons();
