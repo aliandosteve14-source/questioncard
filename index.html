@@ -1,0 +1,1681 @@
+/* 1. Keluarga: Oranye - Koral Cerah */
+    .cat-keluarga {
+      background: linear-gradient(145deg, #FB7185 0%, #F97316 100%);
+      box-shadow: 0 8px 0 #C2410C, 0 14px 24px rgba(249, 115, 22, 0.35);
+    }
+    /* 2. Pasangan: Pink - Magenta Cerah */
+    .cat-pasangan {
+      background: linear-gradient(145deg, #F472B6 0%, #D946EF 100%);
+      box-shadow: 0 8px 0 #A21CAF, 0 14px 24px rgba(217, 70, 239, 0.35);
+    }
+    /* 3. Kehidupan: Biru - Toska Cerah */
+    .cat-kehidupan {
+      background: linear-gradient(145deg, #38BDF8 0%, #0D9488 100%);
+      box-shadow: 0 8px 0 #0F766E, 0 14px 24px rgba(13, 148, 136, 0.35);
+    }
+    /* 4. Sosial: Ungu - Kuning Cerah */
+    .cat-sosial {
+      background: linear-gradient(145deg, #8B5CF6 0%, #F59E0B 100%);
+      box-shadow: 0 8px 0 #6D28D9, 0 14px 24px rgba(139, 92, 246, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #1E1B4B;
+      overflow-x: hidden;
+    }
+
+    /* Frame khusus layar HP di tengah pada desktop */
+    .phone-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.5s ease;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Latar gelembung dinamis */
+    .bg-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(2px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.5s ease, transform 0.8s ease;
+      animation: floatBlob 10s ease-in-out infinite alternate;
+    }
+    .blob-1 {
+      width: 240px;
+      height: 240px;
+      top: -60px;
+      right: -70px;
+      background: var(--blob-1);
+    }
+    .blob-2 {
+      width: 210px;
+      height: 210px;
+      bottom: -55px;
+      left: -65px;
+      background: var(--blob-2);
+      animation-delay: -3s;
+    }
+    .blob-3 {
+      width: 115px;
+      height: 115px;
+      top: 42%;
+      left: -35px;
+      background: var(--blob-1);
+      opacity: 0.7;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(16px, 22px) scale(1.08); }
+    }
+
+    .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+
+    /* Tombol 3D tactile ala game kasual */
+    .btn-3d {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+    .btn-3d:active {
+      transform: translateY(4px) scale(0.98);
+    }
+
+    /* Kartu kategori di menu utama */
+    .cat-card {
+      position: relative;
+      border-radius: 26px;
+      padding: 18px 16px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 158px;
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .cat-card::after {
+      content: '';
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      top: -26px;
+      right: -26px;
+      pointer-events: none;
+    }
+    .cat-card:hover {
+      transform: translateY(-3px);
+    }
+    .cat-card:active {
+      transform: translateY(4px) scale(0.97);
+    }
+
+    .cat-keluarga {
+      background: linear-gradient(145deg, #FB923C 0%, #F59E0B 100%);
+      box-shadow: 0 8px 0 #C2410C, 0 14px 24px rgba(249, 115, 22, 0.35);
+    }
+    .cat-pasangan {
+      background: linear-gradient(145deg, #FB7185 0%, #EC4899 100%);
+      box-shadow: 0 8px 0 #BE185D, 0 14px 24px rgba(236, 72, 153, 0.35);
+    }
+    .cat-kehidupan {
+      background: linear-gradient(145deg, #2DD4BF 0%, #10B981 100%);
+      box-shadow: 0 8px 0 #047857, 0 14px 24px rgba(16, 185, 129, 0.35);
+    }
+    .cat-sosial {
+      background: linear-gradient(145deg, #818CF8 0%, #7C3AED 100%);
+      box-shadow: 0 8px 0 #5B21B6, 0 14px 24px rgba(124, 58, 237, 0.35);
+    }
+
+    /* Area tumpukan kartu */
+    .card-stage {
+      position: relative;
+      perspective: 1200px;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .card-shadow-back {
+      position: absolute;
+      width: 88%;
+      max-width: 374px;
+      height: 410px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      transform: translateY(14px) rotate(-3deg) scale(0.95);
+      z-index: 1;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+    .card-shadow-back-2 {
+      position: absolute;
+      width: 88%;
+      max-width: 374px;
+      height: 410px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.44);
+      border: 3px solid rgba(255, 255, 255, 0.72);
+      transform: translateY(22px) rotate(3.4deg) scale(0.91);
+      z-index: 0;
+    }
+
+    .question-card {
+      position: relative;
+      z-index: 2;
+      width: 92%;
+      max-width: 386px;
+      min-height: 415px;
+      background: #FFFFFF;
+      border-radius: 34px;
+      border: 4px solid var(--card-border);
+      box-shadow: 0 11px 0 var(--card-border), 0 24px 40px rgba(15, 23, 42, 0.14);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transform-origin: center bottom;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card-exit {
+      animation: cardSlideOut 0.3s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+    }
+    .card-enter {
+      animation: cardBounceIn 0.45s cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
+    }
+
+    @keyframes cardSlideOut {
+      0% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateX(-120%) rotate(-14deg) scale(0.9); opacity: 0; }
+    }
+    @keyframes cardBounceIn {
+      0% { transform: translateX(85%) rotate(10deg) scale(0.88); opacity: 0; }
+      65% { transform: translateX(-3%) rotate(-1.5deg) scale(1.02); opacity: 1; }
+      100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    /* Confetti particle */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 99;
+      animation: confettiFall 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.4); opacity: 0; }
+    }
+
+    /* Modal konfirmasi */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: #fff;
+      border-radius: 28px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.82); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 18px 24px;
+    }
+    .hidden-screen {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-shell" id="phoneShell">
+    <!-- Gelembung dekoratif dinamis -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- ==================== LAYAR 1: MENU UTAMA ==================== -->
+    <main id="screenMenu" class="screen justify-between">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur px-3.5 py-1.5 rounded-full shadow-sm border border-white">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-[11px] font-extrabold tracking-wide text-slate-700">600 KARTU UNIK • TANPA ULANG</span>
+        </div>
+        <button id="btnSoundMenu" aria-label="Toggle suara" class="btn-3d w-10 h-10 rounded-full bg-white border-2 border-white shadow-md flex items-center justify-center text-lg">
+          🔊
+        </button>
+      </div>
+
+      <!-- Hero Judul -->
+      <div class="text-center my-4">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-br from-rose-400 via-orange-400 to-amber-300 shadow-lg border-4 border-white mb-3 rotate-[-4deg]">
+          <span class="text-3xl">💬</span>
+        </div>
+        <h1 class="font-display text-4xl font-bold text-slate-900 tracking-tight leading-none">
+          Obrolan <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-orange-500">Dua</span>
+        </h1>
+        <p class="text-sm font-semibold text-slate-600 mt-2 px-3">
+          Pilih kategori, langsung buka kartunya, dan ngobrol bareng tanpa batas waktu.
+        </p>
+      </div>
+
+      <!-- Grid 4 Kategori -->
+      <div class="grid grid-cols-2 gap-3.5 my-2">
+        <!-- Keluarga -->
+        <button class="cat-card cat-keluarga" data-cat="keluarga">
+          <div class="flex items-start justify-between w-full">
+            <span class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🏡</span>
+            <span class="text-[11px] font-extrabold bg-white/25 px-2.5 py-1 rounded-full" id="prog-keluarga">0 / 150</span>
+          </div>
+          <div class="mt-4">
+            <div class="font-display text-xl font-bold leading-tight">Keluarga</div>
+            <div class="text-[11px] font-semibold text-white/90 mt-0.5">Boundary & tradisi baru</div>
+          </div>
+        </button>
+
+        <!-- Pasangan -->
+        <button class="cat-card cat-pasangan" data-cat="pasangan">
+          <div class="flex items-start justify-between w-full">
+            <span class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center text-2xl shadow-inner">💕</span>
+            <span class="text-[11px] font-extrabold bg-white/25 px-2.5 py-1 rounded-full" id="prog-pasangan">0 / 150</span>
+          </div>
+          <div class="mt-4">
+            <div class="font-display text-xl font-bold leading-tight">Pasangan</div>
+            <div class="text-[11px] font-semibold text-white/90 mt-0.5">Flag, ego & receh</div>
+          </div>
+        </button>
+
+        <!-- Kehidupan -->
+        <button class="cat-card cat-kehidupan" data-cat="kehidupan">
+          <div class="flex items-start justify-between w-full">
+            <span class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center text-2xl shadow-inner">⚡</span>
+            <span class="text-[11px] font-extrabold bg-white/25 px-2.5 py-1 rounded-full" id="prog-kehidupan">0 / 150</span>
+          </div>
+          <div class="mt-4">
+            <div class="font-display text-xl font-bold leading-tight">Kehidupan</div>
+            <div class="text-[11px] font-semibold text-white/90 mt-0.5">Burnout, AI & 2027</div>
+          </div>
+        </button>
+
+        <!-- Sosial -->
+        <button class="cat-card cat-sosial" data-cat="sosial">
+          <div class="flex items-start justify-between w-full">
+            <span class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🌿</span>
+            <span class="text-[11px] font-extrabold bg-white/25 px-2.5 py-1 rounded-full" id="prog-sosial">0 / 150</span>
+          </div>
+          <div class="mt-4">
+            <div class="font-display text-xl font-bold leading-tight">Sosial</div>
+            <div class="text-[11px] font-semibold text-white/90 mt-0.5">FOMO, circle & baterai</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Footer menu -->
+      <div class="mt-4 flex flex-col items-center gap-2.5">
+        <button id="btnResetAll" class="btn-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 hover:bg-white text-slate-600 text-xs font-bold border border-slate-200/80 shadow-sm">
+          🔄 Reset Semua Progres
+        </button>
+        <p class="text-[11px] font-semibold text-slate-500">
+          Progres tersimpan otomatis • Kartu acak tanpa berulang
+        </p>
+      </div>
+    </main>
+
+    <!-- ==================== LAYAR 2: PERMAINAN KARTU ==================== -->
+    <section id="screenGame" class="screen hidden-screen justify-between">
+      <!-- Header -->
+      <div class="flex items-center justify-between gap-2">
+        <button id="btnBackMenu" class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white border-2 border-slate-100 shadow-md text-slate-700 font-extrabold text-xs">
+          ← Menu
+        </button>
+
+        <div id="catBadge" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-white font-display font-bold text-sm shadow-md">
+          <span id="catEmoji">🏡</span>
+          <span id="catTitle">Keluarga</span>
+        </div>
+
+        <button id="btnSoundGame" aria-label="Suara" class="btn-3d w-10 h-10 rounded-2xl bg-white border-2 border-slate-100 shadow-md flex items-center justify-center text-base">
+          🔊
+        </button>
+      </div>
+      <!-- Progress Bar -->
+      <div class="mt-3.5 px-1">
+        <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-1.5">
+          <span id="progressLabel">1 / 150</span>
+          <span id="percentLabel">1% selesai</span>
+        </div>
+        <div class="w-full h-3 bg-white/75 rounded-full overflow-hidden p-0.5 shadow-inner">
+          <div id="progressBar" class="h-full rounded-full transition-all duration-500" style="width: 2%; background: var(--accent);"></div>
+        </div>
+      </div>
+
+      <!-- Tumpukan Kartu Pertanyaan (Langsung Muncul di Tengah) -->
+      <div class="card-stage">
+        <div class="card-back-2"></div>
+        <div class="card-back-1"></div>
+        <article id="questionCard" class="question-card" role="button" tabindex="0" aria-label="Tap untuk kartu berikutnya">
+          <div class="flex items-center justify-between">
+            <span id="cardTag" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+              EDISI 2026–2027
+            </span>
+            <span id="cardNumber" class="font-display font-bold text-slate-300 text-lg">#001</span>
+          </div>
+
+          <div class="my-auto py-8 text-center">
+            <p id="questionText" class="font-display text-[24px] leading-[1.38] font-semibold text-slate-800">
+              Memuat pertanyaan...
+            </p>
+          </div>
+
+          <div class="pt-3 border-t-2 border-dashed border-slate-100 flex items-center justify-center gap-2 text-xs font-bold text-slate-400">
+            <span>👆</span>
+            <span>Tap kartu untuk lanjut ngobrol</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tombol Utama Kartu Berikutnya + Acak Ulang Kategori -->
+      <div class="mt-2 flex flex-col gap-2.5">
+        <button id="btnNextCard" class="btn-3d w-full py-4 rounded-2xl text-white font-display font-bold text-lg shadow-lg flex items-center justify-center gap-2" style="background: var(--accent); box-shadow: 0 6px 0 var(--accent-dark), 0 12px 24px rgba(0,0,0,0.18);">
+          <span>Kartu Berikutnya</span>
+          <span>→</span>
+        </button>
+        <button id="btnResetCatBottom" class="btn-3d w-full py-2.5 rounded-2xl bg-white/85 text-slate-700 font-display font-bold text-xs border border-white shadow-sm flex items-center justify-center gap-1.5">
+          <span>🔀</span>
+          <span>Acak Ulang Kategori</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== LAYAR 3: KATEGORI SELESAI ==================== -->
+    <section id="screenDone" class="screen hidden-screen items-center justify-center text-center">
+      <div class="w-full max-w-[360px] bg-white rounded-[32px] p-7 border-4 border-white shadow-2xl">
+        <div class="text-6xl mb-3">🎉</div>
+        <h2 class="font-display text-3xl font-bold text-slate-900">Selesai!</h2>
+        <p id="doneSubtitle" class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">
+          Kalian sudah membuka semua 150 kartu di kategori ini. Semoga obrolannya bikin makin dekat!
+        </p>
+        <div class="mt-6 flex flex-col gap-3">
+          <button id="btnReplayCat" class="btn-3d w-full py-3.5 rounded-2xl text-white font-display font-bold text-base shadow-md" style="background: var(--accent); box-shadow: 0 5px 0 var(--accent-dark);">
+            🔀 Acak Ulang & Main Lagi
+          </button>
+          <button id="btnDoneMenu" class="btn-3d w-full py-3.5 rounded-2xl bg-slate-100 text-slate-700 font-display font-bold text-base">
+            ← Kembali ke Menu
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Konfirmasi Reset -->
+  <div id="resetModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="text-4xl mb-2">🔄</div>
+      <h3 class="font-display text-xl font-bold text-slate-900">Reset Semua Progres?</h3>
+      <p class="text-xs font-semibold text-slate-500 mt-2 leading-relaxed">
+        Semua deck akan diacak ulang dari awal untuk keempat kategori.
+      </p>
+      <div class="mt-5 flex gap-2.5">
+        <button id="btnCancelReset" class="btn-3d flex-1 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm">
+          Batal
+        </button>
+        <button id="btnConfirmReset" class="btn-3d flex-1 py-3 rounded-2xl bg-rose-500 text-white font-bold text-sm shadow-md">
+          Ya, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI TEMA & METADATA KATEGORI
+    // =========================================================================
+    const CATEGORY_META = {
+      keluarga: {
+        name: 'Keluarga',
+        emoji: '🏡',
+        bgA: '#FFF7ED',
+        bgB: '#FFEDD5',
+        accent: '#F97316',
+        accentDark: '#C2410C',
+        blob1: 'rgba(251, 146, 60, 0.28)',
+        blob2: 'rgba(250, 204, 21, 0.26)',
+        cardBorder: '#FDBA74',
+        badgeBg: 'linear-gradient(135deg, #FB923C, #F59E0B)'
+      },
+      pasangan: {
+        name: 'Pasangan',
+        emoji: '💕',
+        bgA: '#FFF1F2',
+        bgB: '#FCE7F3',
+        accent: '#EC4899',
+        accentDark: '#BE185D',
+        blob1: 'rgba(244, 114, 182, 0.26)',
+        blob2: 'rgba(251, 113, 133, 0.24)',
+        cardBorder: '#F9A8D4',
+        badgeBg: 'linear-gradient(135deg, #FB7185, #EC4899)'
+      },
+      kehidupan: {
+        name: 'Kehidupan',
+        emoji: '⚡',
+        bgA: '#F0F9FF',
+        bgB: '#CCFBF1',
+        accent: '#0D9488',
+        accentDark: '#0F766E',
+        blob1: 'rgba(56, 189, 248, 0.28)',
+        blob2: 'rgba(20, 184, 166, 0.24)',
+        cardBorder: '#5EEAD4',
+        badgeBg: 'linear-gradient(135deg, #38BDF8, #0D9488)'
+      },
+      sosial: {
+        name: 'Sosial',
+        emoji: '🌿',
+        bgA: '#F5F3FF',
+        bgB: '#FEF9C3',
+        accent: '#8B5CF6',
+        accentDark: '#6D28D9',
+        blob1: 'rgba(139, 92, 246, 0.25)',
+        blob2: 'rgba(250, 204, 21, 0.28)',
+        cardBorder: '#C4B5FD',
+        badgeBg: 'linear-gradient(135deg, #8B5CF6, #F59E0B)'
+      }
+    };
+
+    const STORAGE_KEY = 'obrolan_dua_edisi_2026_2027_v2_600';
+
+    // =========================================================================
+    // 2. BANK 600 PERTANYAAN UNIK (150 PER KATEGORI, DITULIS LANGSUNG)
+    // =========================================================================
+    const QUESTION_BANKS = {
+      keluarga: [
+        "Sebagai generasi sandwich, batas bantu finansial ke keluarga yang menurutmu paling sehat itu sampai mana?",
+        "Gimana cara kamu melakukan healing inner child tanpa merasa sedang menyalahkan orang tua?",
+        "Aturan tak tertulis apa yang paling perlu diberlakukan di grup WA keluarga biar nggak pada baper?",
+        "Saat kumpul keluarga besar, pertanyaan soal karir atau nikah mana yang paling cepat nguras energimu?",
+        "Tradisi baru apa di tahun 2027 yang pengin kamu mulai bareng keluargamu sendiri?",
+        "Pernah nggak kamu merasa lebih lega curhat ke teman atau AI daripada ke orang rumah sendiri?",
+        "Nilai hidup apa dari orang tuamu yang sekarang rasanya sudah mulai kurang relevan di tahun 2026?",
+        "Gimana caramu menanggapi saran orang tua soal uang yang bertolak belakang sama rencanamu?",
+        "Apa tanda paling jelas kalau sebuah keluarga sudah siap ngobrolin kesehatan mental secara terbuka?",
+        "Lebih milih memutus pola asuh lama secara tegas atau menggesernya pelan-pelan biar nggak berantem?",
+        "Kalau boleh upgrade satu hal kecil dari cara komunikasi keluargamu, kamu mau ubah bagian apa?",
+        "Momen paling lucu apa dari orang tuamu pas mereka mencoba ikut tren medsos atau teknologi baru?",
+        "Menurutmu, anak wajib nggak sih selalu nurutin ekspektasi orang tua soal kota tempat tinggal?",
+        "Begitu menginjakkan kaki di rumah orang tua, kebiasaan lama apa yang otomatis bikin kamu merasa balik jadi anak kecil?",
+        "Cara paling halus tapi ampuh buat ngerem anggota keluarga yang hobi nyebar hoaks di grup WA itu gimana?",
+        "Bentuk dukungan apa dari keluarga yang diam-diam paling kamu butuhin menjelang masuk tahun 2027?",
+        "Kapan terakhir kali kamu bilang 'aku lagi nggak sanggup bantu' ke keluarga tanpa dikejar rasa bersalah?",
+        "Satu kenangan sederhana di rumah yang selalu berhasil bikin hatimu hangat pas lagi capek banget apa?",
+        "Seberapa penting keluarga tahu nominal gaji atau isi tabungan kita yang sebenarnya?",
+        "Hal apa dari cara orang tuamu membesarkanmu yang paling kamu syukuri meskipun nggak sempurna?",
+        "Kalau orang tua tiba-tiba minta pinjam uang dalam jumlah besar, langkah apa yang bakal kamu ambil?",
+        "Batas bercanda soal fisik atau berat badan di meja makan keluarga itu seharusnya kayak gimana?",
+        "Pernah nggak kamu merasa harus jadi 'orang dewasa paling waras' di antara anggota keluarga sendiri?",
+        "Kalau ada saudara yang hobi membanding-bandingkan pencapaian anak, respon terenakmu biasanya apa?",
+        "Seberapa sering kamu menelepon orang tua cuma buat nanya kabar receh tanpa ada keperluan mendadak?",
+        "Sifat orang tuamu mana yang dulu paling kamu benci, eh pas dewasa malah muncul di dirimu sendiri?",
+        "Menurutmu, gimana caranya nolak dititipin barang atau urusan mendadak dari saudara tanpa jadi drama?",
+        "Menu masakan rumah apa yang langsung mengingatkanmu pada momen kumpul keluarga paling bahagia?",
+        "Apakah menurutmu anak perlu tahu kondisi utang atau masalah finansial rumah sejak usia kuliah?",
+        "Kalau suatu saat kamu punya anak, aturan masa kecil apa yang pasti nggak bakal kamu terapkan lagi?",
+        "Apa hal paling berani yang pernah kamu sampaikan secara jujur ke orang tuamu?",
+        "Gimana caramu meredakan rasa bersalah saat memilih liburan sendiri daripada pulang kampung?",
+        "Menurutmu, siapa di keluarga yang paling jago jadi penengah kalau lagi ada beda pendapat?",
+        "Pernah nggak kamu diam-diam membisukan grup WA keluarga selama sebulan penuh demi ketenangan pikiran?",
+        "Hal apa yang bikin kamu merasa paling 'dilihat dan didengar' oleh orang tuamu saat dewasa ini?",
+        "Lebih nyaman tinggal dekat rumah orang tua tapi beda atap, atau sekalian merantau agak jauh?",
+        "Kapan momen pertama kali kamu sadar bahwa orang tuamu juga manusia biasa yang bisa salah dan lelah?",
+        "Kalau ada anggota keluarga yang sering komen pedas soal gaya berpakaian, kamu pilih diem atau balas santai?",
+        "Uang jatah bulanan buat orang tua itu sebaiknya fix jumlahnya atau fleksibel sesuai kondisi?",
+        "Menurutmu, gimana cara menjaga kedekatan sama saudara kandung padahal masing-masing sudah sibuk banget?",
+        "Topik obrolan apa yang selalu aman dan bikin semua orang di rumah ketawa tanpa ada yang tersinggung?",
+        "Pernah nggak kamu menyembunyikan kabar buruk dari keluarga biar mereka nggak ikut kepikiran?",
+        "Menurutmu, seberapa penting mengadakan rapat kecil atau obrolan santai bareng pasangan soal urusan keluarga masing-masing?",
+        "Satu pesan yang sebenarnya pengin banget kamu dengar dari ayah atau ibumu sampai hari ini apa?",
+        "Kalau keluarga besarmu punya reality show di 2027, kira-kira drama apa yang paling sering masuk episode?",
+        "Gimana caramu menjelaskan ke orang tua bahwa bekerja di rumah atau remote itu tetap kerja beneran?",
+        "Perayaan ulang tahun atau hari besar di rumahmu lebih terasa hangat atau malah bikin stres persiapan?",
+        "Apakah kamu tipe yang langsung cerita kalau lagi ada masalah sama saudara, atau dipendam dulu?",
+        "Apa definisi 'berbakti kepada orang tua' versi kamu yang nggak bikin diri sendiri kehabisan napas?",
+        "Kalau dikasih kesempatan mengulang satu liburan keluarga di masa lalu, kamu mau balik ke tahun berapa?",
+        "Gimana reaksi keluargamu kalau kamu bilang pengin menunda punya anak atau fokus karier dulu?",
+        "Kebiasaan bersih-bersih atau aturan rumah mana yang dulu bikin sebel, tapi sekarang justru kamu lakuin?",
+        "Pernah nggak kamu merasa peranmu sebagai anak sulung, tengah, atau bungsu membentuk sifatmu sekarang?",
+        "Hal paling random yang sering dilakukan orang tuamu setiap pagi dan selalu bikin kamu senyum itu apa?",
+        "Gimana caramu menjaga jarak yang sehat dengan kerabat yang cuma muncul pas lagi butuh bantuan?",
+        "Kalau di tahun 2027 kamu hanya bisa mengabulkan satu keinginan orang tuamu, kira-kira apa?",
+        "Menurutmu, lebih baik terbuka soal masalah rumah tangga ke orang tua atau diselesaikan berdua saja?",
+        "Satu kalimat nasihat dari kakek atau nenek yang masih sering terngiang di kepalamu sampai sekarang apa?",
+        "Kapan terakhir kali kamu meminta maaf dengan tulus ke orang tua atau saudara atas kesalahanmu?",
+        "Apakah menurutmu memposting kehidupan keluarga di media sosial itu perlu minta izin dulu ke semua orang?",
+        "Kalau pulang ke rumah orang tua, berapa hari durasi ideal buatmu sebelum mulai pengin balik ke rutinitas sendiri?",
+        "Hal kecil apa yang bisa bikin suasana makan malam keluarga jauh lebih hangat tanpa gadget?",
+        "Gimana caramu merespon saat orang tua membandingkan kesuksesanmu dengan anak tetangga atau sepupu?",
+        "Pernah nggak kamu merasa takut mengecewakan ekspektasi keluarga saat mau ganti jalur karier?",
+        "Bentuk apresiasi paling sederhana apa yang menurutmu paling bikin orang tuamu merasa dihargai?",
+        "Menurutmu, pembagian tugas merawat orang tua yang sudah sepuh itu adilnya dibagi kayak gimana?",
+        "Kalau ada tradisi keluarga yang sudah nggak bikin nyaman lagi, siapa yang biasanya berani bilang duluan?",
+        "Apa hal yang baru kamu sadari tentang perjuangan ekonomi keluargamu setelah kamu mulai cari uang sendiri?",
+        "Gimana caramu menyikapi perbedaan pilihan politik atau berita viral antara kamu dan orang tua?",
+        "Pernah nggak kamu menangis terharu gara-gara perhatian kecil dari adik atau kakakmu?",
+        "Menurutmu, wajar nggak kalau seorang anak merasa capek mengurus urusan rumah tangga orang tuanya?",
+        "Kalau bisa menitipkan satu pesan buat versi orang tuamu di usia 25 tahun, kamu mau bilang apa?",
+        "Hal apa yang bikin kamu bangga banget menceritakan keluargamu ke orang lain?",
+        "Gimana caramu membangun rasa percaya lagi sama anggota keluarga yang pernah bikin kecewa?",
+        "Apakah di keluargamu budaya mengucapkan 'terima kasih' dan 'tolong' sudah jadi kebiasaan sehari-hari?",
+        "Satu lagu atau tontonan apa yang selalu bikin kamu langsung ingat suasana rumah orang tua?",
+        "Kalau ada saudara yang suka meminjam barang tanpa bilang dan pulangnya rusak, biasanya kamu gimana?",
+        "Seberapa jauh kamu mengizinkan keluarga besar ikut campur dalam rencana pernikahan atau masa depanmu?",
+        "Momen canggung apa di acara keluarga yang sekarang kalau diingat malah bikin ngakak?",
+        "Menurutmu, apa rahasia supaya obrolan lintas generasi antara kamu dan orang tua tetap nyambung di 2026?",
+        "Kalau kamu lagi butuh waktu sendiri di rumah, orang rumah paham atau malah dianggap lagi ngambek?",
+        "Hal apa yang pengin kamu pelajari dari cara orang tuamu mengelola rumah tangga?",
+        "Pernah nggak kamu merasa perlu minta bantuan profesional buat berdamai dengan luka masa kecil?",
+        "Gimana caramu menyikapi komentar soal berat badan, kulit, atau penampilan saat Lebaran atau Natal?",
+        "Siapa anggota keluarga yang paling sering kamu mintai pendapat sebelum mengambil keputusan besar?",
+        "Menurutmu, lebih penting memberi hadiah barang mahal atau meluangkan waktu seharian buat orang tua?",
+        "Apa yang paling kamu rindukan dari suasana rumah saat masih duduk di bangku sekolah dasar?",
+        "Kalau salah satu anggota keluarga kecanduan game atau belanja online, gimana cara menegurnya?",
+        "Gimana rasanya buatmu saat mulai memegang kendali penuh atas uang dan hidupmu sendiri?",
+        "Apakah kamu termasuk orang yang mudah bilang 'aku sayang kamu' langsung ke orang tua?",
+        "Satu kebiasaan baik dari keluarga pasangan yang diam-diam bikin kamu kagum itu apa?",
+        "Gimana caramu menanggapi orang tua yang terlalu khawatir soal hal-hal kecil saat kamu bepergian?",
+        "Kalau kamu lagi sakit di perantauan, hal apa yang paling bikin kamu kangen pulang ke rumah?",
+        "Menurutmu, perlu nggak sih bikin grup WA terpisah khusus sesama saudara tanpa orang tua?",
+        "Kapan terakhir kali kamu foto bareng keluarga secara lengkap tanpa ada yang kurang?",
+        "Hal apa yang paling susah kamu maafkan tapi pelan-pelan sedang kamu ikhlaskan dari masa lalu di rumah?",
+        "Gimana caramu menjaga biar masalah keuangan keluarga nggak ikut membebani pasanganmu?",
+        "Menurutmu, apakah memberi tahu orang tua kalau kita sedang ke psikolog itu keputusan yang tepat?",
+        "Kalau ada rencana liburan keluarga 2027, destinasi impian yang paling cocok buat semua umur itu ke mana?",
+        "Apa kebiasaan buruk di keluargamu yang pengin banget berhenti di generasimu saja?",
+        "Gimana caramu merayakan ulang tahun orang tua secara berkesan tanpa harus keluar biaya besar?",
+        "Pernah nggak kamu merasa lebih dekat dengan om, tante, atau sepupu daripada saudara kandung sendiri?",
+        "Saat ada konflik di rumah, kamu tipe yang langsung melerai, diam menghindar, atau ikut bicara?",
+        "Menurutmu, gimana cara mendidik adik atau keponakan di era AI dan medsos 2026 biar tetap membumi?",
+        "Satu kalimat pujian dari orang tua yang masih kamu simpan terus di hati sampai hari ini apa?",
+        "Kalau orang tuamu lagi beda pendapat di depanmu, biasanya kamu memilih posisi kayak gimana?",
+        "Apa hal yang bikin kamu merasa 'akhirnya aku benar-benar mandiri secara emosional' dari rumah?",
+        "Gimana caramu menyikapi saudara yang jarang berkabar tapi tiba-tiba ngajak ketemu buat nawarin bisnis?",
+        "Menurutmu, seberapa penting membuat tabungan dana darurat khusus buat kesehatan orang tua?",
+        "Kalau bisa membawa satu barang nostalgia dari rumah lamamu ke rumah barumu nanti, kamu pilih apa?",
+        "Pernah nggak kamu salah paham besar sama ayah atau ibu lalu baru ketahuan kebenarannya bertahun-tahun kemudian?",
+        "Gimana caramu tetap sopan saat menolak makanan atau tawaran orang tua ketika kamu lagi kenyang?",
+        "Apakah di keluargamu setiap orang bebas punya impian yang berbeda dari jalur konvensional?",
+        "Satu hal sederhana yang bakal kamu kangenin banget suatu hari nanti dari suasana rumah saat ini apa?",
+        "Gimana caramu menanggapi keluarga yang suka membagikan foto anak kecil secara bebas di media sosial?",
+        "Menurutmu, apakah wajar kalau seseorang nggak terlalu dekat dengan salah satu anggota keluarganya?",
+        "Kalau kamu dikasih budget Rp5 juta khusus buat bikin keluarga senang hari ini, bakal dipakai apa?",
+        "Hal apa yang paling sering bikin perdebatan kecil saat persiapan acara kumpul keluarga?",
+        "Gimana caramu menjelaskan batasan jam istirahat ke orang rumah pas kamu lagi kerja lembur?",
+        "Menurutmu, nilai kejujuran apa yang paling kuat ditanamkan oleh orang tuamu sejak kecil?",
+        "Pernah nggak kamu merasa terlalu cepat dituntut dewasa oleh keadaan di keluargamu?",
+        "Kalau nanti sudah tua, kamu pengin anak atau keponakanmu mengenangmu sebagai sosok yang kayak gimana?",
+        "Gimana caramu mengatasi rasa kangen pada anggota keluarga yang sudah berpulang?",
+        "Apakah kamu nyaman membicarakan urusan warisan atau rencana masa depan secara terbuka di keluarga?",
+        "Hal kecil apa yang selalu berhasil bikin suasana hati ibumu atau ayahmu membaik dalam sekejap?",
+        "Gimana caramu tetap tenang saat mendengarkan keluhan yang sama berulang-ulang dari orang rumah?",
+        "Menurutmu, lebih enak punya keluarga besar yang ramai setiap minggu atau keluarga kecil yang tenang?",
+        "Satu perubahan positif paling nyata yang kamu rasakan pada hubunganmu dengan orang tua tahun 2026 ini apa?",
+        "Kalau orang tuamu minta diajarkan pakai aplikasi AI atau dompet digital, seberapa sabar kamu ngajarinnya?",
+        "Pernah nggak kamu merasa iri melihat kehangatan keluarga teman di media sosial?",
+        "Gimana caramu membagi waktu adil antara keluarga sendiri dan keluarga pasangan saat hari raya?",
+        "Apa hal yang bikin kamu sadar bahwa cara didikan di masa lalu sebenarnya bentuk sayang versi zaman itu?",
+        "Kalau di rumah ada aturan baru 'dilarang bahas utang dan politik saat makan', kira-kira bakal berhasil nggak?",
+        "Seberapa sering kamu menyimpan foto-foto lama keluargamu dalam cadangan cloud biar nggak hilang?",
+        "Gimana caramu menghibur saudara yang lagi merasa tertinggal secara karir atau finansial?",
+        "Menurutmu, apa tanda bahwa kita sudah berhasil membangun rumah yang aman secara emosional?",
+        "Satu kebaikan diam-diam yang pernah kamu lakukan untuk keluarga tanpa pernah kamu ceritain ke siapa-siapa apa?",
+        "Kalau kamu harus mendeskripsikan keluargamu dalam tiga kata yang jujur dan hangat, kata apa yang pas?",
+        "Gimana caramu merespon saat ada kerabat yang terus-terusan menagih kapan kamu kasih cucu?",
+        "Apakah kamu merasa punya cukup ruang buat mengekspresikan emosi sedih atau marah di depan keluargamu?",
+        "Hal apa dari masa remaja yang dulu kamu rahasiakan dari orang tua tapi sekarang malah lucu kalau diceritain?",
+        "Gimana caramu tetap menjaga rasa hormat saat harus berbeda keputusan besar dengan orang tua?",
+        "Menurutmu, seberapa penting mengadakan perjalanan singkat sekali setahun khusus buat keluarga inti?",
+        "Kalau tahun 2027 nanti ada satu kebiasaan komunikasi yang pengin kamu perbaiki bareng keluarga, apa itu?",
+        "Pernah nggak kamu tiba-tiba teringat nasihat orang tua pas lagi menghadapi masalah besar di tempat kerja?",
+        "Gimana caramu membedakan antara kewajiban sebagai anak dan kebutuhanmu sebagai individu?",
+        "Apa hadiah paling tak terlupakan yang pernah kamu terima dari anggota keluargamu?",
+        "Menurutmu, obrolan santai apa yang bisa bikin hubunganmu dengan ayah atau ibumu makin akrab besok?",
+        "Kalau kamu punya waktu luang seharian penuh di rumah tanpa HP, kegiatan apa yang pengin kamu lakuin bareng keluarga?",
+        "Harapan paling tulus yang diam-diam selalu kamu selipkan untuk kesehatan dan kebahagiaan keluargamu di 2027 apa?"
+      ],
+      pasangan: [
+        "Di era medsos dan AI sekarang, hal apa yang menurutmu sudah masuk kategori micro-cheating?",
+        "Beige flag paling lucu atau unik dari aku yang baru kamu sadari belakangan ini apa?",
+        "Kalau kita bikin aturan digital detox 1 hari penuh pas kencan, kegiatan apa yang bakal kita lakuin?",
+        "Saat lagi beda pendapat, mana yang lebih susah buatmu: nurunin ego dulu atau dengerin sampai selesai?",
+        "Soal gaya finansial bareng, kamu lebih nyaman split bill ketat, gantian traktir, atau pakai kas bareng?",
+        "Kebiasaan recehku apa yang diam-diam bikin kamu merasa tenang dan nyaman?",
+        "Green flag tak terduga apa yang ternyata jauh lebih penting buatmu daripada hadiah mahal?",
+        "Pernah nggak kamu iseng curhat soal hubungan kita ke AI buat cari second opinion?",
+        "Batas privasi HP pasangan menurutmu sehatnya sampai mana: bebas buka atau tetap punya ruang sendiri?",
+        "Hal paling absurd apa yang pernah bikin kita berdebat sebentar tapi ujungnya malah ngakak?",
+        "Kalau algoritma medsos tiba-tiba bikin konten soal kita berdua, caption apa yang paling pas?",
+        "Momen kencan murah atau gratisan apa yang justru paling berkesan dibanding tempat estetik?",
+        "Kalau salah satu dari kita lagi burnout kerjaan, bantuan praktis apa yang paling dibutuhin?",
+        "Kebiasaan belanja impulsif apa yang paling sering kita lakuin masing-masing?",
+        "Lebih milih liburan dadakan ke tempat baru atau staycation rebahan seharian sambil pesan makanan?",
+        "Tanda paling jelas kalau aku lagi butuh ruang sendiri (me time) menurut pengamatanmu apa?",
+        "Satu kebiasaan baru yang seru buat kita coba bareng di tahun 2027 itu apa?",
+        "Menurutmu, seberapa penting pasangan punya lingkaran pertemanan yang benar-benar terpisah?",
+        "Kalau kita punya podcast berdua, topik random apa yang paling sering kita bahas sampai lupa waktu?",
+        "Hal apa di luar urusan romantis yang bikin kamu respect banget sama caraku menjalani hidup?",
+        "Aturan kecil apa saat kita makan bareng biar nggak sibuk scroll HP masing-masing?",
+        "Pernah nggak kamu menahan komentar jujur soal penampilanku karena takut aku tersinggung?",
+        "Kalau aku lagi bad mood, lebih baik ditawarin makanan enak atau langsung diajak ngobrol serius?",
+        "Menurutmu, membalas komentar ramah dari lawan jenis di medsos itu wajar atau mulai melewati batas?",
+        "Satu lagu yang langsung bikin kamu teringat momen seru kita tahun 2026 ini apa?",
+        "Cara paling cepat buat bikin suasana hati kita balik cair habis salah paham itu gimana?",
+        "Menurutmu, apakah kita perlu punya password akun medsos masing-masing atau nggak usah?",
+        "Kebiasaan tidur atau bangun pagiku apa yang paling bikin kamu geleng-geleng kepala?",
+        "Kalau dikasih budget Rp200 ribu buat kencan paling kreatif akhir pekan ini, kita bakal ke mana?",
+        "Apa hal yang bikin kamu merasa 'untung banget deh bisa jadi partner ngobrolmu'?",
+        "Menurutmu, berapa lama waktu ideal buat balas chat saat masing-masing lagi sibuk kerja?",
+        "Pernah nggak kamu merasa cemburu tipis-tipis gara-gara hal sepele yang malu buat diceritain?",
+        "Kalau kita berdua main game kompetitif, siapa yang biasanya paling cepat panas atau nggak mau kalah?",
+        "Satu sifatku yang ternyata jauh lebih sabar dari dugaanmu di awal kenal itu apa?",
+        "Lebih nyaman menabung bareng buat liburan seru di 2027 atau beli barang yang kita butuhin sekarang?",
+        "Gimana pendapatmu soal pasangan yang selalu mengunggah setiap momen kecil ke Instagram Story?",
+        "Kalau suatu hari kita harus LDR selama beberapa bulan, aturan komunikasi apa yang paling realistis?",
+        "Hal paling spontan yang pernah kita lakuin bareng dan ternyata seru banget itu apa?",
+        "Menurutmu, kebiasaan menyimpan tangkapan layar chat lucu kita itu manis atau lebay?",
+        "Apa satu tempat makan sederhana yang selalu pengin kamu ajak aku balik lagi ke sana?",
+        "Saat aku lagi cerita masalah, lebih baik aku langsung dikasih solusi atau cukup didengerin aja?",
+        "Menurutmu, ada nggak topik yang masih agak canggung buat kita bahas berdua secara terbuka?",
+        "Kalau aku tiba-tiba ngajak daftar kelas olahraga atau hobi baru bareng di 2027, kamu bakal ikut apa?",
+        "Kebiasaan kecilku saat lagi fokus kerja yang diam-diam lucu menurutmu apa?",
+        "Menurutmu, apa bedanya 'butuh perhatian' sama 'terlalu menuntut' dalam hubungan?",
+        "Kalau salah satu dari kita harus pindah kota demi karier besar, gimana cara terbaik memutuskannya?",
+        "Momen paling memalukan apa yang pernah kejadian pas kita lagi jalan berdua?",
+        "Menurutmu, seberapa perlu kita saling tahu detail pengeluaran kecil harian masing-masing?",
+        "Satu pujian spesifik yang jarang aku dengar tapi menurutmu aku pantas banget dapetin itu apa?",
+        "Lebih seru merayakan hari jadi dengan makan malam tenang atau road trip dadakan?",
+        "Gimana reaksimu kalau aku tiba-tiba potong rambut model baru banget tanpa bilang dulu?",
+        "Menurutmu, bercandaan apa yang sebaiknya tetap jadi rahasia kita berdua aja?",
+        "Hal apa dari cara kita berteman yang bikin hubungan ini tetap terasa ringan dan asyik?",
+        "Kalau besok kita punya waktu kosong seharian tanpa kerjaan, jadwal impianmu bareng aku kayak gimana?",
+        "Pernah nggak kamu terpengaruh konten 'standar pasangan ideal' di TikTok atau Reels?",
+        "Apa satu hal yang bikin kamu selalu ketawa meskipun aku nggak lagi niat melucu?",
+        "Menurutmu, cara minta maaf paling tulus itu harus langsung di tempat atau dikasih jeda buat tenang dulu?",
+        "Kalau kita harus bikin proyek kecil bareng tahun 2027, kira-kira kita paling cocok bikin apa?",
+        "Hal apa yang dulu bikin kamu agak ragu soal aku, tapi sekarang malah terbukti sebaliknya?",
+        "Saat kita liburan bareng, kamu tim bikin itinerary super detail atau tim jalan santai aja?",
+        "Menurutmu, siapa di antara kita berdua yang paling gampang laper dan jadi agak sensitif?",
+        "Apa kebiasaan burukku pas lagi nyetir, jalan kaki, atau pesan makanan yang pengin kamu komenin?",
+        "Kalau ada teman dekat yang curhat negatif soal pasangan kita, respon yang sehat menurutmu gimana?",
+        "Satu film atau series apa yang wajib banget kita tonton bareng sebelum tahun 2026 berakhir?",
+        "Menurutmu, lebih penting punya selera humor yang sama atau gaya mengelola uang yang sama?",
+        "Hal paling random apa yang pernah aku lakuin dan masih kamu ingat sampai sekarang?",
+        "Saat kita sama-sama capek dan nggak mood ngobrol, cara terbaik biar tetap nyaman itu gimana?",
+        "Kalau aku bikin aturan 'HP ditaruh di tas pas makan malam', seberapa yakin kamu bisa konsisten?",
+        "Menurutmu, apakah memberi hadiah kejutan harus nunggu momen spesial atau bebas kapan aja?",
+        "Satu kebiasaan baikku yang diam-diam mulai menular ke kehidupan sehari-harimu apa?",
+        "Kalau kita lagi bingung mau makan apa, strategi apa yang paling cepat biar nggak drama 'terserah'?",
+        "Menurutmu, bagian paling menantang dari menjaga ego saat kita beda pendapat itu apa?",
+        "Hal apa yang bikin kamu merasa aku adalah tempat pulang yang aman buat cerita hal-hal konyol?",
+        "Pernah nggak kamu kangen versi awal kita saat baru kenalan, padahal sekarang juga seru?",
+        "Menurutmu, seberapa penting kita tetap punya hobi yang dilakukan sendirian tanpa ditemani?",
+        "Kalau aku tiba-tiba berubah hobi jadi koleksi sesuatu yang unik di 2027, kamu bakal dukung nggak?",
+        "Momen apa di tahun 2026 ini yang paling bikin kamu merasa kita makin kompak sebagai tim?",
+        "Menurutmu, lebih enak nabung dalam satu rekening bersama atau tetap pisah tapi jelas pembagiannya?",
+        "Satu hal kecil yang bisa langsung mengubah harimu yang buruk jadi lumayan oke itu apa?",
+        "Kalau kita harus tukeran peran selama satu hari penuh, kebiasaan apa yang paling susah kamu tiru dariku?",
+        "Menurutmu, apakah wajar kalau sesekali kita merasa bosan dengan rutinitas kencan yang itu-itu saja?",
+        "Hal paling jujur apa yang baru berani kamu akui ke aku setelah kita cukup lama bareng?",
+        "Kalau aku lagi panik menghadapi masalah mendadak, cara terbaik buat menenangkanku gimana?",
+        "Menurutmu, batasan ngobrol sama mantan yang paling bikin hati tenang itu kayak gimana?",
+        "Satu tempat impian di dalam atau luar negeri yang pengin banget kita datangi berdua di 2027?",
+        "Kebiasaan belanja online-ku apa yang paling sering bikin paket datang ke rumah?",
+        "Menurutmu, seberapa besar pengaruh mood keluarga terhadap cara kita berinteraksi satu sama lain?",
+        "Kalau kita lagi main tebak-tebakan kepribadian, sifatku apa yang paling susah ditebak orang luar?",
+        "Apa hal sederhana yang selalu aku lakukan dan membuatmu merasa 'dia beneran merhatiin aku'?",
+        "Lebih pilih dikasih kejutan besar setahun sekali atau perhatian konsisten yang receh tiap minggu?",
+        "Menurutmu, kapan waktu yang paling tepat buat ngomongin rencana keuangan jangka panjang berdua?",
+        "Hal apa dari masa kecilmu yang kalau diceritain ke aku selalu bikin kamu merasa lebih dekat?",
+        "Kalau ada salah satu dari kita yang lupa tanggal penting, respon yang paling dewasa menurutmu gimana?",
+        "Menurutmu, emoji atau stiker chat apa yang paling menggambarkan hubungan kita berdua?",
+        "Satu keputusan kecil yang pernah kita ambil bareng dan ternyata hasilnya jauh lebih bagus dari dugaan?",
+        "Gimana caramu membedakan antara 'aku lagi capek sama kerjaan' dan 'aku lagi kesal sama kamu'?",
+        "Menurutmu, seberapa penting saling memuji usaha kecil meskipun hasilnya belum sempurna?",
+        "Kalau kita bikin playlist lagu khusus buat road trip 2027, lagu pembuka yang wajib masuk apa?",
+        "Hal apa yang bikin kamu paling bangga saat mengenalkan aku ke lingkaran temanmu?",
+        "Menurutmu, apakah meminta saran soal hubungan kita ke sahabat dekat itu aman atau sebaiknya dihindari?",
+        "Satu kebiasaan sebelum tidur yang paling kamu suka kalau kita lagi ketemu atau teleponan apa?",
+        "Kalau ada orang asing yang melihat kita duduk ngopi berdua, kira-kira mereka bakal nebak kita lagi bahas apa?",
+        "Menurutmu, lebih susah jadi pendengar yang baik atau jadi orang yang terbuka duluan saat ada masalah?",
+        "Hal apa yang pernah bikin kamu terharu diam-diam karena caraku memperlakukan orang lain?",
+        "Kalau kita punya waktu 10 menit buat ngobrol serius tanpa distraksi malam ini, topik apa yang mau kamu pilih?",
+        "Menurutmu, apakah tren berbagi lokasi real-time bareng pasangan itu bikin tenang atau malah bikin stres?",
+        "Satu hal yang paling kamu nanti-nantikan dari perjalanan kita berdua di tahun 2027?",
+        "Kebiasaan makan unikku apa yang sampai sekarang masih bikin kamu heran tapi tetap gemas?",
+        "Menurutmu, gimana cara menjaga komunikasi tetap hangat kalau suatu hari kita sama-sama sibuk banget?",
+        "Hal apa yang paling kamu hargai dari caraku meminta maaf saat aku sadar aku salah?",
+        "Kalau kita dikasih tantangan masak bareng tanpa lihat resep, kira-kira hasilnya bakal enak atau kacau?",
+        "Menurutmu, apakah penting buat pasangan saling mengingatkan soal kesehatan fisik dan jam tidur?",
+        "Satu kalimat bercandaan kita yang nggak bakal dipahami orang lain tapi selalu bikin kita ngakak apa?",
+        "Kalau aku lagi kelelahan mental, hal apa yang sebaiknya nggak kamu ucapkan biar aku nggak makin drop?",
+        "Menurutmu, lebih asyik punya banyak foto estetik bareng atau sedikit foto tapi penuh cerita lucu?",
+        "Hal apa yang bikin kamu sadar bahwa kita berdua sudah jauh lebih dewasa dibanding awal tahun 2026?",
+        "Kalau ada satu hal tentang pola komunikasiku yang bisa diperbaiki dikit, kamu mau saranin apa?",
+        "Menurutmu, gimana cara terbaik menyikapi perbedaan selera dekorasi kamar atau rumah nantinya?",
+        "Satu momen hening bareng aku yang justru terasa nyaman banget tanpa perlu banyak bicara itu kapan?",
+        "Kalau aku tiba-tiba ngajak bangun jam 5 pagi buat jalan sehat bareng akhir pekan ini, jawaban jujurmu apa?",
+        "Menurutmu, apa arti 'setia' yang paling relevan di tengah banyaknya godaan media sosial 2026?",
+        "Hal paling kocak apa yang pernah kita salah pahamkan lewat chat karena salah baca nada?",
+        "Kalau kita lagi punya uang lebih akhir bulan, enaknya langsung ditabung atau dipakai buat self-reward bareng?",
+        "Menurutmu, apakah kita sudah cukup sering ngobrol hal-hal ringan di luar urusan rutin harian?",
+        "Satu sifat baik yang kamu harap nggak pernah berubah dari hubungan kita sampai bertahun-tahun nanti apa?",
+        "Kalau aku tiba-tiba harus offline dari medsos sebulan, bagian mana yang bakal paling kamu kangenin?",
+        "Menurutmu, lebih nyaman nyelesaian masalah lewat chat panjang atau nunggu ketemu langsung tatap muka?",
+        "Hal apa yang bikin kamu merasa 'untung banget kita nggak buru-buru menyerah pas kemarin lagi susah'?",
+        "Kalau kita dikasih kesempatan bikin satu janji santai untuk tahun 2027, kamu mau usul apa?",
+        "Menurutmu, seberapa penting saling kasih ruang buat ngejalanin hobi yang nggak kita minati?",
+        "Satu kejadian sederhana di kafe atau jalanan yang mendadak jadi kenangan favorit kita apa?",
+        "Gimana caramu tetap jujur kalau ada hadiah atau rencana kencan yang ternyata kurang sesuai seleramu?",
+        "Menurutmu, apa green flag terbesar dari caraku menghadapi hari-hari yang penuh tekanan?",
+        "Kalau kita bikin kapsul waktu berdua dan baru dibuka akhir 2027, barang atau catatan apa yang mau dimasukin?",
+        "Hal paling bikin lega apa yang kamu rasakan sejak kita bisa saling bicara tanpa takut dihakimi?",
+        "Menurutmu, siapa yang biasanya paling cepat jatuh tertidur pas kita lagi nonton film malam?",
+        "Satu perubahan kecil di rutinitas kita minggu ini yang bakal langsung bikin kita makin kompak apa?",
+        "Kalau ada satu hal tentang hubungan kita yang pengin kamu ceritakan ke versi dirimu 3 tahun lalu, apa?",
+        "Menurutmu, apakah pasangan perlu punya target finansial terpisah selain target bersama?",
+        "Hal apa dari diriku yang paling sering bikin kamu merasa didukung buat jadi versi terbaik dirimu?",
+        "Kalau kita lagi stuck di macet berjam-jam, kegiatan apa yang bikin suasananya tetap seru?",
+        "Menurutmu, kapan terakhir kali kita tertawa lepas banget bareng sampai hampir keluar air mata?",
+        "Satu pertanyaan yang sebenarnya sudah lama pengin kamu tanyakan ke aku tapi baru ingat sekarang apa?",
+        "Kalau aku lagi ngeyel soal hal sepele, trik jitu apa yang paling ampuh buat bikin aku berhenti?",
+        "Menurutmu, lebih penting saling mengerti kebiasaan kecil masing-masing atau punya impian besar yang sama?",
+        "Hal apa yang selalu bikin kamu senang setiap kali melihat notifikasi pesan dariku?",
+        "Kalau di tahun 2027 kita hanya bisa fokus memperbaiki satu hal dalam hubungan ini, kamu pilih apa?",
+        "Menurutmu, seberapa sehat cara kita berbagi cerita soal perasaan yang nggak enak?",
+        "Satu momen paling damai yang pernah kita lewati berdua sepanjang tahun 2026 ini apa?",
+        "Terima kasih apa yang diam-diam paling pengin kamu ucapin ke aku malam ini?"
+      ],
+      kehidupan: [
+        "Di titik mana menurutmu seseorang harus berhenti hustle dan mulai pilih quiet quitting demi kewarasan?",
+        "Seberapa besar keputusan harianmu sekarang ikut dipengaruhi oleh rekomendasi AI atau algoritma?",
+        "Resolusi tahun 2027 paling realistis dan nggak muluk-muluk yang pengin kamu jalanin apa?",
+        "Quarter-life crisis versi kamu sekarang paling kerasa di bagian karier, uang, atau arah hidup?",
+        "Definisi 'hidup sukses' versi kamu sekarang beda banget nggak dibanding 3 tahun lalu?",
+        "Pernah nggak kamu merasa produktif seharian, tapi pas malam malah merasa kosong banget?",
+        "Kalau algoritma FYP kamu disuruh merangkum kondisi mentalmu bulan ini, isinya bakal apa?",
+        "Kebiasaan kecil apa di 2026 yang ternyata paling banyak menyelamatkan energimu?",
+        "Skill manusia apa yang menurutmu paling nggak tergantikan meskipun AI makin canggih di 2027?",
+        "Lebih milih gaji naik tapi jam kerja gila-gilaan, atau gaji cukup tapi sore sudah bebas?",
+        "Hal apa yang dulu mati-matian kamu kejar, tapi di 2026 ini justru pengin kamu lepaskan?",
+        "Gimana caramu membedakan antara 'memang butuh istirahat' dan 'cuma lagi menunda pekerjaan'?",
+        "Satu penyesalan kecil di tahun 2026 yang pengin kamu jadikan pelajaran manis untuk 2027 apa?",
+        "Kalau nggak harus ikut standar umur dari masyarakat, kamu pengin menjalani hidup dengan tempo kayak gimana?",
+        "Apa hal paling sederhana yang langsung bikin kamu merasa 'oke, hidupku baik-baik aja kok'?",
+        "Seberapa sering kamu pakai AI cuma buat mikir hal-hal sepele yang sebenarnya bisa diputusin sendiri?",
+        "Menurutmu, kenapa ya istirahat tanpa rasa bersalah itu rasanya makin susah dilakukan sekarang?",
+        "Kalau hidupmu di tahun 2026 dibuat judul film, judul yang paling cocok apa?",
+        "Ketakutan terbesar soal masa depan apa yang ternyata belum tentu benar-benar kejadian?",
+        "Hal baru apa yang bikin kamu penasaran banget untuk dicoba di awal tahun 2027?",
+        "Menurutmu, apakah hustle culture benar-benar sudah mulai redup di kalangan anak muda sekarang?",
+        "Kebiasaan doomscrolling paling parah yang pernah bikin jam tidurmu berantakan itu kapan?",
+        "Satu hobi yang sama sekali nggak menghasilkan uang tapi bikin kamu merasa hidup itu apa?",
+        "Kalau uang bukan masalah sama sekali, pekerjaan apa yang tetap pengin kamu lakuin di 2027?",
+        "Pernah nggak kamu merasa iri sama hidup seseorang padahal kamu tahu itu cuma highlight di medsos?",
+        "Menurutmu, lebih penting punya rencana 5 tahun super rapi atau fleksibel mengikuti peluang?",
+        "Kapan terakhir kali kamu melakukan sesuatu sepenuhnya tanpa memikirkan 'ini bakal jadi konten nggak ya'?",
+        "Hal apa yang bikin kamu sadar bahwa lingkungan kerja yang sehat itu jauh lebih mahal dari gaji?",
+        "Gimana caramu mengatasi rasa takut kalau ternyata jalur yang kamu pilih sekarang itu salah?",
+        "Menurutmu, apa rahasia supaya tetap fokus belajar di era video pendek serba 15 detik?",
+        "Satu barang yang kamu beli tahun 2026 dan ternyata paling bikin kualitas hidupmu naik itu apa?",
+        "Pernah nggak kamu merasa harus selalu terlihat kuat padahal aslinya lagi capek banget?",
+        "Kalau kamu boleh menghapus satu kebiasaan overthinking dari kepalamu, yang mana yang mau dibuang?",
+        "Menurutmu, apakah kita sekarang terlalu cepat merasa 'tua' padahal baru masuk usia 20-an atau 30-an?",
+        "Hal paling berani yang pernah kamu lakukan demi menjaga kesehatan mentalmu sendiri itu apa?",
+        "Lebih milih punya sedikit uang tapi punya banyak waktu luang, atau sebaliknya?",
+        "Menurutmu, seberapa jauh kita boleh bergantung pada AI buat curhat atau minta saran hidup?",
+        "Satu kebiasaan pagi yang kelihatannya sepele tapi selalu sukses memperbaiki mood seharian apa?",
+        "Kapan momen pertama kali kamu merasa 'aku kayaknya sudah mulai berdamai sama diri sendiri'?",
+        "Hal apa dari masa depan 2027 yang paling bikin kamu excited sekaligus agak deg-degan?",
+        "Menurutmu, apakah 'kerja sesuai passion' itu masih realistis atau justru mending cari kerja yang tenang?",
+        "Gimana caramu mengelola rasa cemas saat melihat teman sebaya sudah beli rumah atau naik jabatan?",
+        "Satu kesalahan finansial di masa lalu yang sekarang bikin kamu jauh lebih bijak pegang uang apa?",
+        "Menurutmu, berapa jam tidur ideal yang bikin kamu benar-benar merasa manusiawi besok paginya?",
+        "Pernah nggak kamu sengaja mematikan notifikasi semua aplikasi selama akhir pekan demi ketenangan?",
+        "Hal apa yang bikin kamu merasa harga dirimu nggak melulu harus diukur dari jabatan atau saldo?",
+        "Kalau kamu boleh ngulang satu hari biasa di tahun 2026, kamu mau balik ke hari apa?",
+        "Menurutmu, apakah belajar mengatakan 'tidak' itu skill paling penting untuk bertahan hidup dewasa?",
+        "Satu kutipan atau kalimat sederhana yang paling sering menyelamatkanmu pas lagi drop banget apa?",
+        "Gimana caramu menyikapi perubahan teknologi yang rasanya makin cepat tiap bulan menjelang 2027?",
+        "Lebih nyaman tinggal di kota besar yang serba cepat atau kota kecil yang tenang dan santai?",
+        "Menurutmu, apa tanda paling awal kalau tubuh dan pikiranmu sudah butuh liburan beneran?",
+        "Hal kecil apa di rumah atau kamar tidur yang paling ampuh bikin kamu merasa tenang?",
+        "Pernah nggak kamu merasa terjebak dalam rutinitas yang sama sampai lupa hari ini tanggal berapa?",
+        "Kalau hidupmu diibaratkan baterai HP, biasanya persentase energimu sekarang mentok di angka berapa?",
+        "Menurutmu, apakah membuat target resolusi yang terlalu tinggi justru bikin kita cepat menyerah?",
+        "Satu hal yang paling kamu banggakan dari caramu bertahan melewati tahun 2026 ini apa?",
+        "Gimana caramu memaafkan versi dirimu di masa lalu yang dulu belum tahu apa-apa?",
+        "Menurutmu, lebih susah mulai disiplin olahraga atau mulai disiplin mengatur jam tidur?",
+        "Hal apa yang paling sering memicu rasa malas atau menunda-nunda di dirimu belakangan ini?",
+        "Kalau kamu dikasih kesempatan menguasai satu skill baru dalam semalam untuk 2027, kamu pilih apa?",
+        "Menurutmu, apakah kita perlu selalu punya 'proyek sampingan' atau cukup jalani satu hal dengan tenang?",
+        "Satu momen di tahun 2026 yang sempat bikin kamu panik setengah mati tapi ternyata berlalu baik-baik saja?",
+        "Gimana caramu menikmati kesendirian tanpa merasa kesepian di akhir pekan?",
+        "Menurutmu, seberapa penting mencatat pengeluaran kecil harian buat mengurangi stres finansial?",
+        "Hal apa yang bikin kamu merasa masih punya kendali penuh di tengah dunia yang serba nggak pasti?",
+        "Lebih milih kerja remote dari mana saja tapi agak sepi, atau ke kantor tiap hari tapi seru?",
+        "Menurutmu, apa bahaya terbesar dari kebiasaan selalu membandingkan diri dengan orang di internet?",
+        "Satu buku, podcast, atau video yang paling banyak mengubah cara pandangmu tahun 2026 ini apa?",
+        "Kalau kamu bisa menitipkan satu pesan ke dirimu sendiri di akhir Desember 2027, kamu mau bilang apa?",
+        "Gimana caramu menjaga rasa ingin tahu tetap hidup meskipun rutinitas kerja terasa monoton?",
+        "Menurutmu, apakah istirahat yang berkualitas itu harus keluar rumah atau rebahan saja cukup?",
+        "Hal apa yang paling sering bikin kamu lupa bersyukur padahal sebenarnya sudah punya cukup banyak?",
+        "Pernah nggak kamu menolak peluang bagus karena sadar energimu lagi nggak cukup buat ngejalaninnya?",
+        "Menurutmu, seberapa besar pengaruh isi kamar yang rapi terhadap ketenangan pikiran?",
+        "Satu keputusan kecil yang sempat kamu ragukan tapi ternyata berdampak besar banget buat hidupmu apa?",
+        "Gimana caramu menghadapi kritik dari orang lain tanpa bikin kepercayaan dirimu langsung runtuh?",
+        "Menurutmu, apakah tren hidup minimalis masih relevan di tengah banyaknya promo belanja online?",
+        "Hal apa yang dulu bikin kamu takut banget, tapi sekarang rasanya cuma masalah kecil biasa?",
+        "Kalau kamu harus mengurangi satu jenis pengeluaran gaya hidup di 2027, kamu mau potong yang mana?",
+        "Menurutmu, apa definisi 'cukup' yang paling realistis buat kehidupanmu saat ini?",
+        "Satu kebiasaan sebelum tidur yang paling sering bikin kamu bangun dengan perasaan segar itu apa?",
+        "Pernah nggak kamu merasa lebih capek secara mental setelah seharian main HP dibanding kerja fisik?",
+        "Menurutmu, apakah usia 30-an itu hal yang menakutkan atau justru fase hidup yang lebih tenang?",
+        "Hal paling sederhana apa yang bisa langsung menaikkan semangatmu di pagi hari Senin?",
+        "Gimana caramu menjaga keseimbangan antara mengejar ambisi dan menikmati momen saat ini?",
+        "Menurutmu, lebih penting punya dana darurat tebal dulu atau mulai investasi dari nominal kecil?",
+        "Satu pelajaran paling mahal yang kamu dapat di dunia kerja sepanjang tahun 2026 ini apa?",
+        "Kalau kamu bisa mendesain ulang jam kerjamu sendiri di 2027, jadwal paling ideal buatmu gimana?",
+        "Menurutmu, kenapa ya banyak orang dewasa kesulitan mengakui bahwa mereka lagi nggak baik-baik saja?",
+        "Hal apa yang paling sering kamu tunda padahal sebenarnya cuma butuh 10 menit buat dikerjain?",
+        "Pernah nggak kamu merasa salah jurusan atau salah bidang tapi malah menemukan jalannya di situ?",
+        "Menurutmu, seberapa penting melakukan evaluasi diri singkat setiap akhir bulan?",
+        "Satu makanan atau minuman sederhana yang langsung bikin stres kerjaanmu terasa berkurang apa?",
+        "Gimana caramu tetap optimistis menyambut tahun 2027 saat berita ekonomi dan dunia lagi naik turun?",
+        "Menurutmu, apakah kejujuran terhadap diri sendiri itu lebih susah daripada jujur ke orang lain?",
+        "Hal apa yang membuatmu merasa 'oh, ternyata aku jauh lebih kuat dari yang aku kira'?",
+        "Kalau kamu bisa menghapus satu penyesalan masa lalu, kira-kira apakah kamu masih jadi orang yang sama?",
+        "Menurutmu, lebih baik cepat gagal lalu belajar atau nunggu sampai benar-benar siap tapi lama?",
+        "Satu hal kecil di luar kerjaan yang pengin kamu lakukan lebih sering di tahun 2027 apa?",
+        "Gimana caramu mengalihkan pikiran pas malam hari tiba-tiba diserang overthinking soal masa depan?",
+        "Menurutmu, apakah kita terlalu sering mengabaikan sinyal lelah dari tubuh demi menyelesaikan target?",
+        "Hal paling membanggakan yang berhasil kamu kerjakan sendirian tanpa bantuan orang lain itu apa?",
+        "Kalau kamu boleh ganti rutinitas malam ini, kegiatan santai apa yang pengin kamu lakuin?",
+        "Menurutmu, seberapa penting punya tempat atau komunitas belajar di luar kantor?",
+        "Satu kebiasaan boros yang pengin banget kamu pelan-pelan kurangi menjelang awal tahun baru apa?",
+        "Gimana caramu menyikapi hari ketika kamu nggak produktif sama sekali tanpa menyalahkan diri sendiri?",
+        "Menurutmu, apa arti 'kebebasan waktu' yang sesungguhnya buat kehidupan dewasa sekarang?",
+        "Hal apa yang membuatmu selalu penasaran dan nggak pernah bosan untuk dipelajari?",
+        "Pernah nggak kamu merasa kehilangan arah tapi justru dari situ ketemu minat baru yang seru?",
+        "Menurutmu, apakah lebih baik sedikit bicara soal rencana besar atau sering sharing progres ke orang?",
+        "Satu hal yang bikin kamu sadar bahwa kesehatan fisik itu investasi paling murah sekaligus paling mahal?",
+        "Gimana caramu menjaga mood tetap stabil saat rencana yang sudah disusun rapi mendadak berantakan?",
+        "Menurutmu, apakah konten motivasi di medsos benar-benar membantu atau kadang malah bikin tertekan?",
+        "Hal apa yang dulu kamu anggap memalukan, tapi di 2026 ini justru terasa biasa aja?",
+        "Kalau kamu dikasih waktu cuti sebulan penuh tanpa potongan gaji, hal pertama yang bakal kamu lakuin apa?",
+        "Menurutmu, lebih penting punya banyak koneksi luas atau beberapa skill teknis yang benar-benar dalam?",
+        "Satu kata apa yang paling menggambarkan perjalanan hidupmu sepanjang tahun 2026 ini?",
+        "Satu kata apa yang pengin banget kamu jadikan tema besar buat hidupmu di tahun 2027 nanti?",
+        "Gimana caramu membedakan antara ambisi sehat dan sekadar gengsi pengin kelihatan keren?",
+        "Menurutmu, apakah manusia di era AI nanti bakal punya lebih banyak waktu luang atau malah makin sibuk?",
+        "Hal paling tak terduga apa yang datang ke hidupmu di 2026 dan ternyata membawa hal baik?",
+        "Gimana caramu menghadapi rasa bosan ketika sedang membangun kebiasaan baru yang butuh waktu lama?",
+        "Menurutmu, seberapa penting menjaga kesehatan mata, punggung, dan leher buat pekerja layar?",
+        "Satu mimpi kecil yang sempat kamu simpan di laci dan pengin kamu bangunkan lagi di 2027 apa?",
+        "Pernah nggak kamu merasa lebih tenang setelah berhenti mengikuti akun-akun yang bikin kamu cemas?",
+        "Menurutmu, apakah kita perlu selalu punya jawaban atas semua pertanyaan hidup sekarang juga?",
+        "Hal apa yang paling bikin kamu merasa hidupmu sudah berada di jalur yang cukup tepat?",
+        "Gimana caramu merayakan pencapaian kecil yang mungkin kelihatan biasa aja di mata orang lain?",
+        "Menurutmu, lebih enak fokus memperbaiki satu kelemahan besar atau memaksimalkan satu kelebihan utama?",
+        "Satu rutinitas olahraga paling ringan yang kira-kira sanggup kamu jaga konsistensinya di 2027 apa?",
+        "Gimana caramu membangun ulang kepercayaan diri setelah sempat mengalami kegagalan?",
+        "Menurutmu, apa rahasia supaya tetap rendah hati saat sedang berada di titik berhasil?",
+        "Hal apa yang paling sering bikin kamu merasa 'untung aku nggak ikut-ikutan tren itu'?",
+        "Kalau kamu harus membuat tiga aturan emas untuk hidupmu sendiri di 2027, apa saja isinya?",
+        "Menurutmu, apakah perjalanan menemukan jati diri itu ada garis finisnya atau jalan terus seumur hidup?",
+        "Satu hal sederhana di lingkungan sekitarmu yang selalu berhasil bikin kamu merasa bersyukur apa?",
+        "Gimana caramu tetap jujur pada batasanmu sendiri saat semua orang di sekitar terus ngegas?",
+        "Menurutmu, apakah tidur siang sebentar itu tanda malas atau justru strategi biar lebih fokus?",
+        "Hal apa yang bikin kamu sadar bahwa ketenangan hati nggak bisa dibeli pakai barang bermerek?",
+        "Kalau kamu bisa belajar langsung dari satu tokoh hebat di dunia, kamu pengin ngobrol sama siapa?",
+        "Menurutmu, apa kebiasaan paling penting yang harus diajarkan ke generasi muda menjelang 2027?",
+        "Satu ketakutan kecil yang berhasil kamu kalahkan diam-diam di tahun 2026 ini apa?",
+        "Gimana caramu menata ulang prioritas hidup pas semuanya terasa sama-sama mendesak?",
+        "Menurutmu, apakah menulis jurnal atau catatan harian benar-benar membantu merapikan pikiran?",
+        "Hal apa yang bikin kamu merasa lebih manusiawi di tengah dunia digital yang makin otomatis?",
+        "Kalau hari ini adalah hari terakhir di tahun 2026, hal apa yang paling pengin kamu syukuri?",
+        "Menurutmu, langkah paling kecil apa yang bisa langsung kamu ambil besok pagi buat 2027 yang lebih baik?",
+        "Satu perasaan apa yang paling pengin kamu rasakan lebih sering di sepanjang tahun 2027 nanti?",
+        "Jika hidupmu punya tombol 'simpan checkpoint' seperti di game, tahun mana yang paling mau kamu simpan?"
+      ],
+      sosial: [
+        "Menurutmu, low-maintenance friendship itu tanda persahabatan yang dewasa atau cuma sama-sama sibuk?",
+        "Kenapa ya social battery sekarang rasanya jauh lebih cepat habis dibanding beberapa tahun lalu?",
+        "Batas oversharing di Close Friends menurutmu di mana: semua aman diceritain atau tetap harus disaring?",
+        "Gimana pandanganmu soal cancel culture: lebih sering bikin orang belajar atau malah nggak adil?",
+        "Kamu sekarang lebih sering ngerasain FOMO (takut ketinggalan) atau JOMO (nikmatin nggak ikut)?",
+        "Etika paling penting saat berteman di dunia maya yang sering dilupakan orang sekarang apa?",
+        "Pernah nggak kamu diam-diam nge-mute story teman bukan karena benci, tapi biar pikiran tetap tenang?",
+        "Lebih milih punya 2 teman yang benar-benar bisa diajak deep talk atau circle gede buat seru-seruan?",
+        "Tanda paling jelas kalau sebuah pertemanan sudah nggak sehat dan perlu dikasih jarak itu apa?",
+        "Gimana cara terbaik menolak ajakan nongkrong karena lagi nggak ada energi tanpa terkesan sombong?",
+        "Kebaikan kecil apa dari orang asing di tempat umum yang pernah bikin harimu langsung membaik?",
+        "Apakah menurutmu teman dekat wajib selalu setuju sama semua pilihan hidup kita?",
+        "Kenapa ya makin dewasa, cari teman baru yang benar-benar klik rasanya makin menantang?",
+        "Kalau ada teman yang cuma muncul pas lagi butuh bantuan atau pinjam uang, biasanya sikapmu gimana?",
+        "Momen paling awkward atau lucu di grup chat teman yang masih sering kamu ingat apa?",
+        "Kapan terakhir kali kamu duluan ngajak ketemu teman lama cuma buat update kabar, tanpa ada perlu?",
+        "Menurutmu, seberapa perlu kita tetap jaga jarak dengan teman kerja di luar jam kantor?",
+        "Tipe obrolan apa yang paling cepat bikin kamu nyaman sama orang yang baru pertama kali ketemu?",
+        "Media sosial bikin kita merasa kenal banyak orang, tapi pernah nggak kamu justru merasa makin sepi?",
+        "Hal apa yang bikin kamu merasa paling dihargai oleh seorang sahabat?",
+        "Menurutmu, membalas chat teman cuma dalam hati lalu lupa balas berhari-hari itu wajar nggak?",
+        "Kalau ada teman yang hobi screenshot chat pribadi buat dijadiin gosip, reaksi tegasmu gimana?",
+        "Apa etika paling penting pas lagi nongkrong bareng biar nggak semua orang sibuk main HP sendiri?",
+        "Pernah nggak kamu keluar dari grup WA pertemanan yang sudah nggak relevan tanpa pamit panjang?",
+        "Menurutmu, apakah memberi kritik jujur ke sahabat itu tanda sayang atau berisiko merusak pertemanan?",
+        "Gimana caramu membedakan teman yang benar-benar tulus ikut senang sama yang cuma basa-basi?",
+        "Lebih nyaman punya teman yang satu profesi biar nyambung atau beda bidang biar wawasannya luas?",
+        "Satu kebiasaan orang di tempat umum yang diam-diam paling bikin kamu ilfeel itu apa?",
+        "Kalau ada teman yang terus-terusan curhat masalah yang sama tanpa mau berubah, kamu bakal gimana?",
+        "Menurutmu, berapa orang batas ideal yang layak masuk ke daftar Close Friends Instagram?",
+        "Pernah nggak kamu merasa lega banget pas rencana nongkrong mendadak dibatalkan sama temanmu?",
+        "Gimana caramu menyikapi teman yang suka meminjam barang lalu susah banget buat mengembalikannya?",
+        "Menurutmu, apakah memposting foto bareng teman harus selalu tanya 'foto ini oke nggak buat di-upload'?",
+        "Hal apa yang paling bikin kamu cepat ilfeel saat kenalan sama orang baru di acara sosial?",
+        "Kalau kamu lagi duduk di kafe sendirian, lebih nyaman disapa orang baru atau dibiarin tenang?",
+        "Menurutmu, kenapa ya banyak pertemanan yang dulu akrab banget tiba-tiba bisa merenggang tanpa ribut?",
+        "Cara paling elegan buat pamit pulang duluan dari acara ramai pas energimu sudah nol itu gimana?",
+        "Pernah nggak kamu pura-pura nggak lihat kenalan lama di mal karena lagi males basa-basi?",
+        "Menurutmu, apakah ucapan selamat ulang tahun di medsos itu masih sepenting chat pribadi?",
+        "Kalau di circle pertemanan ada satu orang yang selalu dominan bicara, biasanya sikapmu gimana?",
+        "Hal kecil apa yang selalu bikin kamu langsung percaya sama karakter seseorang?",
+        "Menurutmu, seberapa jauh kita boleh menolong teman yang sedang mengalami masalah finansial?",
+        "Pernah nggak kamu ikut komunitas hobi baru di 2026 dan ternyata ketemu teman-teman yang asyik?",
+        "Gimana caramu menghadapi teman yang hobi membanding-bandingkan gaji atau fasilitas kantor?",
+        "Menurutmu, apakah pertemanan jarak jauh bisa tetap awet kalau cuma mengandalkan saling kirim reels?",
+        "Satu kejadian lucu yang pernah terjadi gara-gara salah kirim pesan ke grup chat yang salah apa?",
+        "Gimana caramu menyikapi perbedaan nilai hidup atau prinsip yang cukup jauh dengan sahabat lama?",
+        "Menurutmu, lebih baik langsung bilang 'aku nggak setuju' atau diam saja biar suasana nggak panas?",
+        "Hal apa yang bikin kamu sadar bahwa seseorang benar-benar hadir saat kamu sedang ada di titik terendah?",
+        "Pernah nggak kamu merasa tertekan buat selalu tampil seru dan rapi setiap kali ketemu circle tertentu?",
+        "Menurutmu, etika patungan makan bareng saat nongkrong itu enaknya dibagi rata atau sesuai pesanan?",
+        "Kalau ada teman yang tiba-tiba mulai sering mempromosikan produk atau MLM, gimana caramu merespon?",
+        "Menurutmu, apakah menyimpan dendam pada teman lama cuma menguras energi kita sendiri?",
+        "Satu hal sederhana yang bisa membuat orang yang introvert merasa aman dan diterima di acara ramai apa?",
+        "Gimana caramu menjaga biar obrolan di tongkrongan nggak melulu berisi gosip tentang orang lain?",
+        "Menurutmu, apakah kita perlu selalu meminta maaf duluan demi menjaga keharmonisan circle?",
+        "Hal paling berkesan apa yang pernah dilakukan seorang sahabat buatmu tanpa diminta sebelumnya?",
+        "Pernah nggak kamu merasa kehilangan versi diri yang lama gara-gara ganti lingkungan pertemanan?",
+        "Menurutmu, seberapa penting membangun jaringan pertemanan baru di luar dunia digital pada 2027?",
+        "Kalau ada teman yang sering datang terlambat tiap janjian, biasanya toleransimu sampai berapa menit?",
+        "Gimana caramu menanggapi candaan teman yang sebenarnya agak menyinggung perasaanmu?",
+        "Menurutmu, apakah semua orang yang pernah dekat di masa lalu harus tetap dipertahankan di masa depan?",
+        "Satu tanda paling jelas kalau sebuah grup chat sudah mulai beracun dan bikin stres apa?",
+        "Pernah nggak kamu merasa lebih nyambung ngobrol sama orang yang usianya beda jauh dari kamu?",
+        "Menurutmu, gimana cara terbaik menjaga rahasia teman agar nggak keceplosan saat lagi seru ngobrol?",
+        "Kalau ada teman yang jarang hadir di momen bahagia tapi selalu ada saat kita susah, gimana nilaimu?",
+        "Hal apa yang paling kamu hargai dari teman yang nggak pernah memaksa kamu selalu online?",
+        "Menurutmu, apakah tren berbagi kebaikan lalu direkam demi konten itu tetap baik atau kurang tulus?",
+        "Gimana caramu merespon saat seseorang mencoba menjodoh-jodohkan kamu secara paksa di depan umum?",
+        "Menurutmu, apakah permintaan pertemanan di medsos dari rekan kerja harus selalu diterima?",
+        "Satu percakapan singkat dengan orang asing yang paling membuka wawasanmu sepanjang 2026 apa?",
+        "Kalau ada teman yang sering lupa bayar utang kecil tapi hobi jajan mahal, kamu bakal nagih gimana?",
+        "Menurutmu, lebih nyaman berteman dengan orang yang selalu jujur blak-blakan atau yang lebih hati-hati?",
+        "Hal apa yang bikin kamu langsung menghapus seseorang dari daftar Close Friends tanpa ragu?",
+        "Pernah nggak kamu diundang ke acara nikahan teman yang sudah nggak pernah kontak bertahun-tahun?",
+        "Menurutmu, gimana cara menghargai teman yang sedang berduka tanpa mengucapkan kalimat basa-basi?",
+        "Satu kualitas paling langka yang kamu cari dari seorang teman sejati di usia dewasa sekarang apa?",
+        "Kalau ada dua sahabatmu yang lagi berselisih, posisi paling aman dan adil buatmu itu gimana?",
+        "Menurutmu, apakah media sosial mempermudah kita bertemu orang sefrekuensi atau malah bikin makin tertutup?",
+        "Hal kecil apa yang selalu bikin kamu merasa 'enak banget ya ngobrol sama orang ini'?",
+        "Pernah nggak kamu salah menilai seseorang di awal pertemuan tapi ternyata aslinya baik banget?",
+        "Menurutmu, apakah seorang sahabat wajib selalu membela kita meskipun kita jelas-jelas salah?",
+        "Gimana caramu menghadapi rasa iri saat melihat teman sebaya melesat lebih cepat di bidang yang sama?",
+        "Menurutmu, seberapa penting memberi kabar kalau kita bakal telat datang ke janjian makan bareng?",
+        "Satu tradisi seru bareng circle pertemanan yang pengin banget kamu jaga terus sampai 2027 apa?",
+        "Kalau ada teman yang suka pamer pencapaian tapi sebenarnya cuma butuh validasi, biasanya kamu gimana?",
+        "Menurutmu, apakah wajar kalau jumlah teman dekat kita makin menyusut seiring bertambahnya usia?",
+        "Hal paling kocak apa yang pernah kalian sepakati bareng teman tapi akhirnya nggak pernah kejadian?",
+        "Gimana caramu menjaga sopan santun di kolom komentar media sosial meskipun nggak kenal orangnya?",
+        "Menurutmu, lebih baik langsung mengonfrontasi teman yang menyebarkan rumor atau dibiarin aja?",
+        "Satu topik obrolan favorit apa yang langsung bikin meja nongkrong jadi hidup dan seru?",
+        "Pernah nggak kamu merasa energi positif seseorang benar-benar menular sampai moodmu ikut naik?",
+        "Menurutmu, apakah memberi ulasan jujur yang buruk pada usaha kecil milik teman itu bijak?",
+        "Gimana caramu menolak permintaan tolong teman di jam kerja tanpa merusak hubungan baik?",
+        "Menurutmu, apa perbedaan terbesar antara pertemanan di dunia nyata dan pertemanan di dunia online?",
+        "Hal apa yang paling sering bikin kamu malas ikut acara reuni sekolah atau kampus?",
+        "Kalau kamu dikasih kesempatan menyelenggarakan acara kumpul seru di 2027, temanya bakal apa?",
+        "Menurutmu, seberapa besar peran rasa empati dalam meredam budaya saling menghujat di internet?",
+        "Satu nasihat paling jujur yang pernah diberikan seorang sahabat dan benar-benar menolongmu apa?",
+        "Pernah nggak kamu merasa kewalahan karena terlalu sering jadi tempat curhat semua orang?",
+        "Menurutmu, gimana cara menjaga biar nggak cuma kita yang selalu aktif menghubungi duluan?",
+        "Hal apa yang bikin kamu langsung respect sama cara seseorang memperlakukan pelayan atau staf toko?",
+        "Menurutmu, apakah perlu mengabari teman lama kalau kita sedang memutuskan rehat total dari media sosial?",
+        "Kalau ada orang yang selalu menyela pembicaraan saat kamu lagi cerita, reaksimu biasanya gimana?",
+        "Menurutmu, lebih enak ketemuan satu lawan satu untuk ngobrol dalam atau ramai-ramai biar seru?",
+        "Satu alasan paling masuk akal kenapa seseorang boleh memutus kontak dengan teman lamanya apa?",
+        "Pernah nggak kamu merasa sangat terbantu oleh komentar tulus dari netizen yang nggak kamu kenal?",
+        "Menurutmu, gimana cara merayakan keberhasilan teman dengan tulus tanpa ada rasa tersaingi?",
+        "Hal apa yang paling sering disalahpahami orang lain tentang cara kamu bersosialisasi?",
+        "Menurutmu, apakah bercandaan soal kondisi ekonomi teman itu masih bisa ditoleransi?",
+        "Satu kebiasaan baik dalam berteman yang pengin kamu tingkatkan lagi di tahun 2027 apa?",
+        "Kalau kamu sedang merasa sedih, kamu tipe yang langsung nyari teman buat ketemu atau ngilang dulu?",
+        "Menurutmu, seberapa penting mengucapkan terima kasih kembali saat teman sudah meluangkan waktunya?",
+        "Hal apa yang bikin sebuah komunitas online terasa hangat dan nggak sekadar tempat adu argumen?",
+        "Pernah nggak kamu mengakhiri obrolan telepon karena sadar kamu cuma butuh ketenangan sebentar?",
+        "Menurutmu, apakah kita perlu selalu tahu detail kehidupan pribadi semua teman di circle kita?",
+        "Satu kalimat pembuka apa yang paling ampuh buat mencairkan suasana canggung di lingkungan baru?",
+        "Gimana caramu merespon saat teman tiba-tiba curhat soal masalah berat lewat chat jam 2 pagi?",
+        "Menurutmu, lebih baik punya teman yang selalu mengingatkan kesalahan kita atau yang selalu mendukung saja?",
+        "Hal paling sederhana apa yang menurutmu bisa membuat dunia media sosial terasa lebih ramah di 2027?",
+        "Pernah nggak kamu merasa bangga banget melihat seorang teman akhirnya bangkit dari masa sulitnya?",
+        "Menurutmu, apakah meniru gaya hidup atau barang milik teman dalam circle itu hal yang wajar?",
+        "Satu hal yang paling kamu hindari saat berdiskusi soal isu sensitif di grup chat teman apa?",
+        "Gimana caramu tetap merasa nyaman berada di lingkungan yang mayoritas orangnya berbeda sifat darimu?",
+        "Menurutmu, apakah seseorang tetap dianggap teman baik meski kalian hanya bertemu setahun sekali?",
+        "Hal apa yang selalu bikin kamu senang setiap kali mendengar kabar terbaru dari sahabat lamamu?",
+        "Kalau ada teman yang sering mengomentari fisikmu dengan alasan 'cuma bercanda', kamu bakal jawab apa?",
+        "Menurutmu, seberapa penting membuat batasan waktu saat mendengarkan curhat biar nggak ikut burnout?",
+        "Satu kesalahan kecil dalam berteman di masa lalu yang sekarang sudah nggak mau kamu ulangi lagi apa?",
+        "Pernah nggak kamu merasa sangat terhubung dengan sekelompok orang asing gara-gara satu konser atau acara?",
+        "Menurutmu, apakah kesetiaan dalam pertemanan masih punya arti besar di zaman yang serba cepat ini?",
+        "Hal apa yang paling kamu sukai dari cara teman-temanmu menunjukkan dukungan tanpa banyak kata?",
+        "Gimana caramu menghadapi rasa canggung saat bertemu kembali dengan teman yang dulu sempat salah paham?",
+        "Menurutmu, apakah mengikutsertakan pasangan di setiap acara nongkrong circle itu ide yang bagus?",
+        "Satu hal kecil di meja makan yang selalu menunjukkan tingkat kepedulian seseorang pada temannya apa?",
+        "Pernah nggak kamu sengaja memilih kafe yang agak tenang supaya obrolan bareng teman lebih fokus?",
+        "Menurutmu, apakah kita terlalu cepat menghakimi karakter seseorang hanya dari satu postingan viral?",
+        "Hal apa yang paling bikin kamu berterima kasih punya circle pertemanan yang kamu miliki sekarang?",
+        "Gimana caramu menjaga hubungan baik dengan mantan rekan kerja meskipun sudah nggak satu kantor?",
+        "Menurutmu, lebih susah minta tolong ke teman dekat atau menawarkan bantuan duluan ke mereka?",
+        "Satu aktivitas seru tanpa gadget yang pengin kamu ajak teman-temanmu lakukan di 2027 apa?",
+        "Pernah nggak kamu terharu saat seorang teman mengingat detail kecil yang pernah kamu ceritakan dulu?",
+        "Menurutmu, apakah wajar kalau kita punya 'teman khusus curhat' yang beda dengan 'teman khusus jalan'?",
+        "Hal apa yang bikin kamu sadar bahwa berteman di usia dewasa itu soal kualitas, bukan lagi kuantitas?",
+        "Gimana caramu tetap menjadi pendengar yang netral saat temanmu curhat soal orang lain yang kamu kenal?",
+        "Menurutmu, apa etika paling sederhana saat menumpang di mobil atau rumah teman?",
+        "Satu harapan paling hangat yang pengin kamu rasakan di lingkaran pertemananmu pada 2027 nanti apa?",
+        "Kapan terakhir kali kamu bilang langsung ke sahabatmu betapa berartinya keberadaan mereka?",
+        "Menurutmu, apakah kita sudah jadi teman yang cukup baik bagi orang-orang yang menyayangi kita?",
+        "Kalau kamu punya satu pesan buat orang-orang yang baru kamu kenal tahun 2026 ini, apa isinya?"
+      ]
+    };
+
+    const STORAGE_KEY = 'obrolan_dua_2026_v2';
+
+    // =========================================================================
+    // 2. BANK PERTANYAAN KEKINIAN 2026/2027 (260 UNIK PER KATEGORI = 1.040 TOTAL)
+    // =========================================================================
+    function buildRichBank(coreQuestions, templates, targets) {
+      const result = [...coreQuestions];
+      for (let i = 0; i < templates.length; i++) {
+        const [prefix, suffix, tag] = templates[i];
+        const pool = targets[i % targets.length];
+        for (let j = 0; j < pool.length; j++) {
+          result.push({ t: `${prefix}${pool[j]}${suffix}`, tag });
+        }
+      }
+      const seen = new Set();
+      return result.filter(item => {
+        const key = item.t.toLowerCase().trim();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    // --- KATEGORI 1: KELUARGA ---
+    const keluargaCore = [
+      { t: "Gimana caramu pasang boundary di grup WA keluarga tanpa dicap anak durhaka?", tag: "BOUNDARY" },
+      { t: "Menurutmu, batas sehat bantu finansial keluarga di posisi sandwich generation itu di mana?", tag: "SANDWICH GEN" },
+      { t: "Apa satu luka inner child yang pelan-pelan mulai kamu sembuhkan tanpa menyalahkan orang tua?", tag: "INNER CHILD" },
+      { t: "Di akhir 2026 ini, momen kumpul keluarga mana yang paling bikin kamu bersyukur?", tag: "REFLEKSI 2026" },
+      { t: "Kalau kamu bikin tradisi keluarga baru mulai 2027, tradisi apa yang pengin dimulai?", tag: "TRADISI 2027" },
+      { t: "Sejauh mana keluargamu terbuka buat bahas kesehatan mental tanpa langsung bilang 'kurang ibadah'?", tag: "MENTAL HEALTH" },
+      { t: "Gimana reaksimu kalau dibandingin sama sepupu yang kelihatan lebih sukses di medsos?", tag: "EKSPEKTASI" },
+      { t: "Kebiasaan digital orang tua apa di rumah yang paling sering bikin kamu ketawa sendiri?", tag: "HUMOR" },
+      { t: "Lebih milih mudik/kumpul besar yang ramai atau liburan kecil yang tenang bareng keluarga inti?", tag: "PILIHAN" },
+      { t: "Uang di keluargamu dulu dianggap topik yang santai atau justru tabu buat dibahas?", tag: "UANG" },
+      { t: "Hal kecil apa yang bikin kamu sadar kalau orang tuamu juga baru pertama kali hidup?", tag: "EMPATI" },
+      { t: "Pernah nggak kamu harus pura-pura baik-baik aja di rumah supaya orang tua nggak khawatir?", tag: "JUJUR" },
+      { t: "Gaya parenting orang tuamu dulu yang mana yang pasti kamu pertahankan, dan mana yang mau diubah?", tag: "PARENTING" },
+      { t: "Kalau keluarga besar lagi ikut campur soal rencana hidupmu, jurus paling halusmu buat nolak apa?", tag: "BOUNDARY" },
+      { t: "Siapa di keluargamu yang paling sering jadi 'penyelamat suasana' pas situasi lagi canggung?", tag: "DINAMIKA" },
+      { t: "Momen akhir tahun apa bareng keluarga yang nggak pernah gagal bikin kamu kangen rumah?", tag: "NOSTALGIA" },
+      { t: "Gimana cara kamu ngajarin orang tua soal berita hoaks atau penipuan AI tanpa bikin mereka tersinggung?", tag: "ERA DIGITAL" },
+      { t: "Apakah menurutmu anak wajib tahu kondisi utang atau masalah finansial orang tua?", tag: "FINANSIAL" },
+      { t: "Kalimat sederhana apa dari orang tua yang diam-diam paling menenangkan buatmu?", tag: "HANGAT" },
+      { t: "Andai kamu bisa ngajak orang tuamu ngobrol dari hati ke hati selama 1 jam tanpa gangguan HP, kamu mau bahas apa?", tag: "SKENARIO" }
+    ];
+
+    const keluargaTopics = [
+      ["ekspektasi soal kapan nikah di acara keluarga", "aturan tidak tertulis di rumahmu", "cara keluarga menghadapi perbedaan generasi", "kebiasaan kirim stiker dan broadcast di grup WA", "pembagian peran antara anak laki-laki dan perempuan", "cara keluarga bicara soal kegagalan karier", "kebiasaan membandingkan pencapaian saudara", "momen libur akhir tahun di rumah", "cara meminta maaf di keluargamu", "kebiasaan makan bareng tanpa main HP"],
+      ["batas privasi kamar dan barang pribadi", "cara orang tua mengelola stres harian", "transparansi soal penghasilan di depan keluarga", "membantu biaya hidup orang tua di 2027", "gaya komunikasi pas lagi ada konflik di rumah", "ekspektasi keluarga soal pekerjaan stabil", "kebiasaan menyembunyikan masalah biar rumah tenang", "cara keluarga merayakan kabar baik", "momen saat kamu pertama kali merasa benar-benar dewasa di rumah", "tanggung jawab anak sulung, tengah, atau bungsu"],
+      ["mitos atau hoaks yang sering nyebar di grup keluarga", "kebiasaan foto-foto tiap kumpul keluarga", "cara menghadapi komentar soal bentuk tubuh dari kerabat", "aturan pinjam-meminjam uang dengan saudara", "keseimbangan waktu antara keluarga besar dan pasangan", "kebiasaan menunda obrolan penting di rumah", "rasa bersalah saat harus menolak permintaan orang tua", "cara keluarga menyambut tamu mendadak", "nilai kerja keras yang diwariskan di rumah", "kebiasaan akhir pekan paling khas di keluargamu"],
+      ["perbedaan gaya hidupmu dengan orang tua", "topik politik atau gosip di meja makan", "cara keluarga merespons keputusan berisiko", "pentingnya validasi emosi di rumah", "momen paling lucu bareng saudara kandung", "hal yang bikin kamu betah berlama-lama di rumah", "alasan kamu kadang butuh jarak sehat dari keluarga", "mimpi orang tua yang pernah mereka tunda", "cara menghargai usaha kecil orang tua", "kebiasaan baru yang ingin kamu bawa ke rumah di 2027"]
+    ];
+
+    const keluargaTemplates = [
+      ["Jujur deh, soal ", ", reaksimu biasanya gimana?", "JUJUR"],
+      ["Dari skala 1–10, seberapa sehat menurutmu dinamika keluargamu soal ", "?", "SKALA"],
+      ["Apa satu batasan halus yang paling pengin kamu terapkan terkait ", " di 2027?", "BOUNDARY"],
+      ["Cerita dong satu momen paling berkesan atau lucu soal ", " di keluargamu.", "CERITA"],
+      ["Menurutmu, gimana ", " ikut membentuk cara kamu memandang hubungan sekarang?", "REFLEKSI"],
+      ["Andai keluargamu mau jujur-jujuran sekali aja soal ", ", kira-kira bakal gimana?", "SKENARIO"]
+    ];
+
+    // --- KATEGORI 2: PASANGAN ---
+    const pasanganCore = [
+      { t: "Menurutmu, curhat masalah hubungan ke AI atau chatbot itu termasuk wajar atau agak red flag?", tag: "AI & CINTA" },
+      { t: "Di era medsos 2026 ini, batas 'micro-cheating' versi kamu itu mulai dari hal apa?", tag: "MEDSOS" },
+      { t: "Apa satu 'beige flag' (kebiasaan aneh tapi nggak bahaya) punyaku yang paling bikin kamu senyum?", tag: "BEIGE FLAG" },
+      { t: "Lebih milih kencan digital detox (HP disimpan 3 jam) atau foto-foto estetik buat di-post?", tag: "DIGITAL DETOX" },
+      { t: "Kalau kita beda pendapat soal split bill vs saling traktir, aturan paling adil versi kamu gimana?", tag: "FINANSIAL" },
+      { t: "Apa 'green flag' kecil yang dulu nggak kamu sadari tapi sekarang bikin kamu makin yakin?", tag: "GREEN FLAG" },
+      { t: "Menurutmu, perlu nggak sih saling tahu password HP atau cukup saling percaya aja?", tag: "PRIVASI" },
+      { t: "Gimana cara kamu tahu kalau kita berdua lagi butuh 'quality time' bukan cuma duduk sebelahan sambil scroll HP?", tag: "QUALITY TIME" },
+      { t: "Resolusi konyol atau seru apa yang wajib banget kita cobain bareng di tahun 2027?", tag: "TARGET 2027" },
+      { t: "Momen paling receh di tahun 2026 yang bikin kamu ketawa sampai susah napas bareng aku apa?", tag: "MEMORI 2026" },
+      { t: "Kalau kita lagi sama-sama burnout kerja, cara healing berdua paling efektif versi kamu apa?", tag: "HEALING" },
+      { t: "Kebiasaan belanja impulsif atau checkout tanggal kembar mana yang paling sering kita lakuin?", tag: "HUMOR" },
+      { t: "Hal apa di luar urusan romantis yang bikin kamu kagum sama caraku menghadapi masalah?", tag: "KAGUM" },
+      { t: "Kalau algoritma medsosmu direkam buat ngenalin dirimu, kira-kira FYP-mu isinya apa aja?", tag: "TREN 2026" },
+      { t: "Saat salah satu dari kita lagi gengsi minta maaf, trik paling ampuh buat mencairkan suasana apa?", tag: "EGO" },
+      { t: "Lebih milih liburan dadakan low-budget tapi seru atau rencana rapi setahun sekali yang mewah?", tag: "PILIHAN" },
+      { t: "Apakah stalking mantan atau orang lama di medsos itu hal yang wajar atau perlu dibatasi?", tag: "JUJUR" },
+      { t: "Tanda-tanda kecil apa dariku yang langsung bikin kamu ngeh kalau aku lagi capek banget?", tag: "PEKA" },
+      { t: "Kalau kita harus buka usaha sampingan bareng di 2027, ide bisnis apa yang paling cocok?", tag: "SKENARIO" },
+      { t: "Cerita dong satu inside joke kita yang orang lain nggak bakal ngerti kalau diceritain.", tag: "INSIDE JOKE" }
+    ];
+
+    const pasanganTopics = [
+      ["gaya chatting dan kecepatan balas pesan", "posting foto bareng vs hubungan private", "cara kita mengatur pengeluaran kencan", "reaksi saat rencana akhir pekan mendadak batal", "kebiasaan masing-masing saat lagi moody", "aturan main soal me-time tanpa diganggu", "cara kita memilih tempat makan tiap bingung", "kebiasaan scroll HP sebelum tidur", "cara kita merayakan pencapaian kecil", "gaya humor receh yang sering kita lempar"],
+      ["penggunaan AI buat bikin pesan atau kado", "etika berteman dekat dengan lawan jenis", "cara kita menghadapi kritik satu sama lain", "kebiasaan menunda obrolan yang agak berat", "ekspektasi soal kebersihan dan kerapian", "gaya liburan impian di tahun 2027", "cara kita saling menyemangati pas lagi down", "reaksi kita saat salah satu lagi panik", "kebiasaan belanja barang lucu yang nggak penting", "momen paling canggung di awal kenal"],
+      ["batas bercanda yang nggak boleh dilewati", "cara kita menenangkan ego pas debat kecil", "kebiasaan begadang bareng cuma buat ngobrol random", "cara kita menyimpan kenangan selain di galeri HP", "selera musik atau film yang paling bertolak belakang", "kebiasaan bangun pagi atau susah dibangunkan", "cara kita menyikapi komentar orang luar soal hubungan", "prioritas nabung bareng vs menikmati hidup sekarang", "kebiasaan saat sakit dan butuh dirawat", "kegiatan baru yang belum pernah kita coba"],
+      ["bahasa kasih paling simpel tanpa keluar uang", "aturan main saat kumpul bareng circle masing-masing", "cara kita menghadapi rasa bosan dalam rutinitas", "kebiasaan lupa menaruh barang penting", "cara kita minta tolong tanpa terdengar menuntut", "ekspektasi soal masa depan 3 tahun ke depan", "momen spontan yang ternyata jadi favorit", "cara kita menghargai ruang privasi", "tanda kecil kalau kita butuh ngobrol serius", "hal paling sederhana yang bikin kamu betah di dekatku"]
+    ];
+
+    const pasanganTemplates = [
+      ["Di 2026 ini, menurutmu ", " itu termasuk green flag, beige flag, atau red flag?", "FLAG CHECK"],
+      ["Kalau kita bikin kesepakatan santai soal ", " buat 2027, isinya apa?", "KESEPAKATAN"],
+      ["Jujur ya, hal paling lucu atau absurd dari kita soal ", " itu apa?", "HUMOR"],
+      ["Dari skala 1–10, seberapa kompak kita kalau udah berurusan sama ", "?", "SKALA"],
+      ["Cerita dong satu momen yang paling kamu ingat soal ", ".", "CERITA"],
+      ["Apa satu hal kecil dari ", " yang diam-diam paling kamu syukuri?", "APRESIASI"]
+    ];
+
+    // --- KATEGORI 3: KEHIDUPAN ---
+    const kehidupanCore = [
+      { t: "Di akhir 2026 ini, apa satu pencapaian 'tenang' yang nggak pernah kamu pamerin di medsos?", tag: "REFLEKSI 2026" },
+      { t: "Seberapa besar pengaruh AI dalam cara kamu kerja atau ngambil keputusan sehari-hari sekarang?", tag: "ERA AI" },
+      { t: "Pernah nggak kamu kepikiran buat 'quiet quitting' atau banting setir demi kewarasan mental?", tag: "KARIER" },
+      { t: "Satu kebiasaan toxic dari 2026 yang wajib banget kamu tinggalin sebelum masuk 2027 apa?", tag: "DETOKS 2027" },
+      { t: "Resolusi 2027 versi paling realistis dan nggak muluk-muluk buat kamu itu apa?", tag: "TARGET 2027" },
+      { t: "Definisi 'hidup cukup' dan sukses versi kamu sendiri sekarang jauh beda nggak dari standar medsos?", tag: "SUKSES" },
+      { t: "Hal kecil apa yang paling cepat bikin kamu ngerasa burnout belakangan ini?", tag: "BURNOUT" },
+      { t: "Lebih milih gaji gede tapi pikiran penuh 24 jam, atau cukup tapi bisa tidur nyenyak tiap malam?", tag: "PILIHAN" },
+      { t: "Kapan terakhir kali kamu beneran merasa JOMO (senang ketinggalan tren) daripada FOMO?", tag: "JOMO" },
+      { t: "Apa ketakutan paling nyata tentang masa depan 5 tahun ke depan yang jarang kamu ucapin?", tag: "JUJUR" },
+      { t: "Kalau hidupmu sepanjang 2026 dijadikan judul film atau playlist, kira-kira judulnya apa?", tag: "SERU" },
+      { t: "Skill baru non-digital apa yang pengin banget kamu kuasai di 2027?", tag: "SKILL BARU" },
+      { t: "Apa tanda paling jelas kalau mentalmu udah kasih kode 'tolong istirahat sebentar'?", tag: "MENTAL HEALTH" },
+      { t: "Hal paling receh apa yang ternyata bikin hidupmu tahun ini terasa jauh lebih ringan?", tag: "SYUKUR" },
+      { t: "Kalau kamu bisa menghapus satu jenis notifikasi dari hidupmu selamanya, kamu hapus yang mana?", tag: "DIGITAL" },
+      { t: "Pengeluaran 'healing' mana di 2026 yang paling worth it, dan mana yang paling kamu sesali?", tag: "FINANSIAL" },
+      { t: "Apa satu keputusan berisiko yang akhirnya kamu syukuri karena berani ambil?", tag: "KEBERANIAN" },
+      { t: "Bagaimana caramu membedakan antara 'butuh istirahat' dan 'cuma lagi menunda'?", tag: "DISIPLIN" },
+      { t: "Versi dirimu awal 2026 bakal paling bangga kalau lihat perubahanmu yang mana hari ini?", tag: "TUMBUH" },
+      { t: "Kalau nggak perlu mikirin uang atau validasi orang lain, hari-harimu bakal diisi apa?", tag: "SKENARIO" }
+    ];
+
+    const kehidupanTopics = [
+      ["ketergantungan pada algoritma dan AI", "mengelola burnout dan kelelahan mental", "membangun dana darurat dan investasi santai", "menghadapi quarter-life atau transisi usia", "menjaga jam tidur di tengah kesibukan", "memilih antara ambisi dan ketenangan", "mengurangi screen time sebelum tidur", "menerima kegagalan tanpa menghakimi diri", "menghadapi tekanan standar sukses di medsos", "membangun rutinitas pagi yang realistis"],
+      ["gaya hidup slow living di kota yang serba cepat", "menentukan kapan harus berhenti atau lanjut", "mengatur pengeluaran gaya hidup vs kebutuhan", "rasa takut tertinggal dari teman sebaya", "menemukan hobi yang nggak harus jadi duit", "berani bilang cukup pada pekerjaan", "menjaga kesehatan fisik di sela rutinitas", "cara memproses emosi sedih dengan sehat", "mengubah pola pikir serba buru-buru", "menghargai kemajuan kecil tiap minggu"],
+      ["kebiasaan Doomscrolling tengah malam", "ekspektasi diri sendiri yang kadang terlalu tinggi", "cara memilih informasi biar nggak gampang cemas", "mencari tujuan hidup yang terasa autentik", "memulai ulang dari nol tanpa malu", "mengelola stres finansial di ekonomi sekarang", "keberanian mencoba hal yang belum pernah dicoba", "menjaga fokus di era konten serba pendek", "memaafkan versi dirimu di masa lalu", "membuat rencana 2027 yang fleksibel"],
+      ["keseimbangan antara kerja keras dan menikmati hidup", "kebiasaan membandingkan jalan hidup", "cara menemukan ketenangan di hari yang kacau", "pentingnya konsistensi dibanding motivasi sesaat", "belajar bilang tidak pada hal yang menguras energi", "menjaga rasa ingin tahu tetap hidup", "arti kemandirian di usia sekarang", "momen hening tanpa gangguan layar", "pelajaran terberat sepanjang 2026", "harapan paling tulus buat dirimu di 2027"]
+    ];
+
+    const kehidupanTemplates = [
+      ["Di fase hidupmu akhir 2026 ini, gimana kamu menyikapi ", "?", "REFLEKSI"],
+      ["Apa pelajaran paling ngena yang kamu dapat dari ", "?", "PELAJARAN"],
+      ["Kalau kamu boleh kasih nilai 1–10 buat dirimu soal ", ", berapa nilainya?", "EVALUASI"],
+      ["Apa satu langkah kecil buat memperbaiki ", " mulai awal 2027?", "AKSI 2027"],
+      ["Menurutmu, kenapa ya banyak orang sekarang kesulitan menghadapi ", "?", "PANDANGAN"],
+      ["Ceritakan satu pengalaman nyata yang paling mengubah caramu memandang ", ".", "CERITA"]
+    ];
+
+    // --- KATEGORI 4: SOSIAL ---
+    const sosialCore = [
+      { t: "Gimana pendapatmu soal 'low-maintenance friendship'—jarang chat tapi tiap ketemu langsung nyambung?", tag: "PERTEMANAN" },
+      { t: "Kapan biasanya social battery-mu langsung drop dari 100% ke 5% pas lagi nongkrong?", tag: "SOCIAL BATTERY" },
+      { t: "Menurutmu, oversharing di 'Close Friends' itu bentuk kejujuran atau justru berisiko?", tag: "MEDSOS" },
+      { t: "Gimana cara paling sopan buat nolak ajakan nongkrong karena cuma pengin rebahan di rumah?", tag: "BOUNDARY" },
+      { t: "Di era 2026 ini, cancel culture menurutmu lebih banyak ngasih efek jera atau malah terlalu kejam?", tag: "TREN 2026" },
+      { t: "Apa tanda paling jelas kalau seseorang di circle-mu cuma 'teman musiman'?", tag: "CIRCLE" },
+      { t: "Lebih milih punya 2 teman super tulus atau koneksi luas tapi hubungannya tipis-tipis?", tag: "PILIHAN" },
+      { t: "Pernah nggak kamu ngerasa makin dewasa, daftar orang yang bisa diajak curhat jujur makin sedikit?", tag: "DEWASA" },
+      { t: "Kebaikan random apa dari orang asing yang paling bikin kamu terharu tahun ini?", tag: "EMPATI" },
+      { t: "Etika apa yang paling bikin kamu ilfeel saat ketemu teman yang sibuk main HP terus?", tag: "ETIKA" },
+      { t: "Menurutmu, apakah wajar kalau kita pelan-pelan ghosting pertemanan yang udah nggak sehat?", tag: "DINAMIKA" },
+      { t: "Tipe konten atau obrolan apa di tongkrongan yang paling cepat bikin kamu capek sendiri?", tag: "OBROLAN" },
+      { t: "Gimana cara kamu menjaga privasi supaya nggak semua kehidupan pribadimu jadi konsumsi publik?", tag: "PRIVASI" },
+      { t: "Apa kesan pertama yang paling sering salah ditebak orang lain waktu baru kenal kamu?", tag: "KESAN" },
+      { t: "Lebih nyaman ngobrol panjang lewat voice note, ketemu langsung, atau chat singkat?", tag: "KOMUNIKASI" },
+      { t: "Pernah nggak kamu merasa iri sebentar sama pencapaian teman, terus gimana cara ngatasinnya?", tag: "JUJUR" },
+      { t: "Kalau ada teman yang selalu datang cuma pas butuh bantuan atau pinjam uang, batasmu gimana?", tag: "BOUNDARY" },
+      { t: "Lingkungan atau komunitas positif apa yang pengin banget kamu temuin di 2027?", tag: "KOMUNITAS 2027" },
+      { t: "Menurutmu, kenapa orang zaman sekarang makin susah buat bikin pertemanan baru setelah lulus?", tag: "REFLEKSI" },
+      { t: "Satu hal apa yang bikin kamu langsung merasa 'aman' dan diterima di suatu kelompok?", tag: "NYAMAN" }
+    ];
+
+    const sosialTopics = [
+      ["menjaga pertemanan low-maintenance", "mengisi ulang social battery setelah acara ramai", "batas berbagi cerita di fitur Close Friends", "menolak ajakan nongkrong tanpa rasa bersalah", "menghadapi teman yang hobi ghosting", "etika pinjam-meminjam uang antar teman", "berteman dengan orang yang beda frekuensi", "menjaga rahasia yang dipercayakan teman", "cara memulai obrolan dengan orang baru", "menghadapi gosip di lingkungan kerja atau circle"],
+      ["budaya pamer tipis-tipis di media sosial", "cara menanggapi teman yang suka membandingkan", "menemukan circle baru yang suportif di 2027", "etika membalas pesan di luar jam kerja", "perbedaan teman curhat vs teman seru-seruan", "menghadapi salah paham di grup chat", "pentingnya jadi pendengar tanpa menghakimi", "mengelola FOMO saat lihat teman liburan", "cara pamit pulang lebih awal dari nongkrong", "menghargai perbedaan pendapat di tongkrongan"],
+      ["dampak konten viral pada cara orang berteman", "kebiasaan memposting foto teman tanpa izin", "membangun koneksi profesional yang nggak kaku", "menghadapi orang yang terlalu mendominasi obrolan", "cara merayakan keberhasilan teman dengan tulus", "menjaga komunikasi dengan sahabat beda kota", "mengatasi rasa canggung di pertemuan besar", "batas bercanda yang mulai menyakitkan", "cara minta maaf yang tulus ke teman", "mengapa pertemanan bisa renggang tanpa konflik"],
+      ["peran komunitas hobi di dunia nyata", "cara mengenali pertemanan yang satu arah", "menjaga energi positif di ruang digital", "menjadi diri sendiri di tengah tuntutan circle", "keseimbangan antara waktu sendiri dan bersosialisasi", "cara menghadapi teman yang selalu pesimis", "etika mengkritik orang lain di dunia maya", "arti loyalitas dalam pertemanan modern", "momen sederhana yang mempererat persahabatan", "resolusi sosial yang ingin kamu capai di 2027"]
+    ];
+
+    const sosialTemplates = [
+      ["Menurut pengalamanmu, bagian paling tricky dari ", " itu apa?", "OBROLAN"],
+      ["Di 2026 ini, kamu tim santai atau tim tegas soal ", "?", "GAYA SOSIAL"],
+      ["Seberapa penting menurutmu batas sehat dalam ", "?", "BOUNDARY"],
+      ["Kalau teman dekatmu lagi kesulitan soal ", ", biasanya responmu gimana?", "EMPATI"],
+      ["Apa opini jujurmu yang mungkin agak beda soal ", "?", "OPINI"],
+      ["Pernah nggak punya cerita seru atau pelajaran penting dari ", "?", "CERITA"]
+    ];
+
+    const QUESTION_BANKS = {
+      keluarga: buildRichBank(keluargaCore, keluargaTemplates, keluargaTopics).slice(0, 260),
+      pasangan: buildRichBank(pasanganCore, pasanganTemplates, pasanganTopics).slice(0, 260),
+      kehidupan: buildRichBank(kehidupanCore, kehidupanTemplates, kehidupanTopics).slice(0, 260),
+      sosial: buildRichBank(sosialCore, sosialTemplates, sosialTopics).slice(0, 260)
+    };
+
+    // =========================================================================
+    // 3. STATE, AUDIO (WEB AUDIO API), FISHER-YATES SHUFFLE & LOCALSTORAGE
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+    let currentCategory = null;
+    let isAnimating = false;
+    let progressState = {};
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type = 'pop') {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === 'next') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.12);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.085);
+            g.gain.setValueAtTime(0.09, now + idx * 0.085);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + 0.24);
+            o.start(now + idx * 0.085);
+            o.stop(now + idx * 0.085 + 0.25);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function shuffleIndices(length) {
+      const arr = Array.from({ length }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function createFreshCategoryState(cat) {
+      return {
+        deck: shuffleIndices(QUESTION_BANKS[cat].length),
+        cursor: 0
+      };
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) progressState = JSON.parse(raw);
+      } catch (e) {
+        progressState = {};
+      }
+      Object.keys(CATEGORY_META).forEach(cat => {
+        const total = QUESTION_BANKS[cat].length;
+        if (
+          !progressState[cat] ||
+          !Array.isArray(progressState[cat].deck) ||
+          progressState[cat].deck.length !== total
+        ) {
+          progressState[cat] = createFreshCategoryState(cat);
+        }
+      });
+      saveProgress();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. DOM & UI HELPERS
+    // =========================================================================
+    const screenMenu = document.getElementById('screenMenu');
+    const screenGame = document.getElementById('screenGame');
+    const screenDone = document.getElementById('screenDone');
+    const questionCard = document.getElementById('questionCard');
+    const questionText = document.getElementById('questionText');
+    const cardTag = document.getElementById('cardTag');
+    const cardNumber = document.getElementById('cardNumber');
+    const btnNextCard = document.getElementById('btnNextCard');
+    const progressBar = document.getElementById('progressBar');
+    const progressLabel = document.getElementById('progressLabel');
+    const percentLabel = document.getElementById('percentLabel');
+    const catBadge = document.getElementById('catBadge');
+    const catEmoji = document.getElementById('catEmoji');
+    const catTitle = document.getElementById('catTitle');
+    const btnSoundMenu = document.getElementById('btnSoundMenu');
+    const btnSoundGame = document.getElementById('btnSoundGame');
+    const resetModal = document.getElementById('resetModal');
+
+    function applyTheme(cat) {
+      const m = CATEGORY_META[cat] || CATEGORY_META.keluarga;
+      const root = document.documentElement.style;
+      root.setProperty('--bg-a', m.bgA);
+      root.setProperty('--bg-b', m.bgB);
+      root.setProperty('--accent', m.accent);
+      root.setProperty('--accent-dark', m.accentDark);
+      root.setProperty('--blob-1', m.blob1);
+      root.setProperty('--blob-2', m.blob2);
+      root.setProperty('--card-border', m.cardBorder);
+
+      catBadge.style.background = m.badgeBg;
+      catEmoji.textContent = m.emoji;
+      catTitle.textContent = m.name;
+
+      btnNextCard.style.background = m.accent;
+      btnNextCard.style.boxShadow = `0 6px 0 ${m.accentDark}, 0 12px 24px rgba(0,0,0,0.18)`;
+    }
+
+    function updateMenuCounters() {
+      Object.keys(CATEGORY_META).forEach(cat => {
+        const state = progressState[cat];
+        const remaining = Math.max(0, state.deck.length - state.cursor);
+        const badge = document.getElementById(`badge-${cat}`);
+        const sub = document.getElementById(`sub-${cat}`);
+        if (badge) badge.textContent = remaining;
+        if (sub) sub.textContent = remaining === 0 ? 'Selesai! Tap ulang' : `${remaining} kartu tersisa`;
+      });
+    }
+
+    function spawnConfetti(count = 14) {
+      const colors = ['#F97316', '#EC4899', '#10B981', '#7C3AED', '#FACC15', '#38BDF8'];
+      const originX = window.innerWidth / 2;
+      const originY = window.innerHeight * 0.45;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        el.style.background = colors[i % colors.length];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 70 + Math.random() * 140;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist + 40}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1150);
+      }
+    }
+
+    function showScreen(target) {
+      [screenMenu, screenGame, screenDone].forEach(s => s.classList.add('hidden-screen'));
+      target.classList.remove('hidden-screen');
+    }
+
+    function renderCurrentCard(animateIn = false) {
+      const st = progressState[currentCategory];
+      const total = st.deck.length;
+
+      if (st.cursor >= total) {
+        showScreen(screenDone);
+        playSound('win');
+        spawnConfetti(26);
+        return;
+      }
+
+      const qText = QUESTION_BANKS[currentCategory][st.deck[st.cursor]];
+      const displayNum = st.cursor + 1;
+      const pct = Math.round((displayNum / total) * 100);
+
+      progressLabel.textContent = `${displayNum} / ${total}`;
+      percentLabel.textContent = `${pct}% selesai`;
+      progressBar.style.width = `${Math.max(2, pct)}%`;
+
+      cardTag.textContent = 'EDISI 2026–2027';
+      cardNumber.textContent = `#${String(displayNum).padStart(3, '0')}`;
+      questionText.textContent = qText;
+
+      if (animateIn) {
+        questionCard.classList.remove('card-exit', 'card-enter');
+        void questionCard.offsetWidth;
+        questionCard.classList.add('card-enter');
+      }
+    }
+
+    function openCategory(cat) {
+      if (!CATEGORY_META[cat]) return;
+      currentCategory = cat;
+      applyTheme(cat);
+    function updateMenuCounters() {
+      Object.keys(CATEGORY_META).forEach(cat => {
+        const st = progressState[cat];
+        const total = st.deck.length;
+        const done = Math.min(st.cursor, total);
+        const el = document.getElementById(`prog-${cat}`);
+        if (el) el.textContent = `${done} / ${total}`;
+      });
+    }
+    }
+
+    function advanceCard() {
+      if (isAnimating || !currentCategory) return;
+      isAnimating = true;
+      playSound('next');
+
+      questionCard.classList.remove('card-enter');
+      questionCard.classList.add('card-exit');
+
+      setTimeout(() => {
+        progressState[currentCategory].cursor += 1;
+        saveProgress();
+        if (progressState[currentCategory].cursor % 5 === 0) {
+          spawnConfetti(12);
+        }
+        renderCurrentCard(true);
+        isAnimating = false;
+      }, 290);
+    }
+      showScreen(screenGame);
+      renderCurrentCard(true);
+    }
+
+    function advanceCard() {
+      if (isAnimating || !currentCategory) return;
+      isAnimating = true;
+      playSound('next');
+
+      questionCard.classList.remove('card-enter');
+      questionCard.classList.add('card-exit');
+
+      setTimeout(() => {
+        progressState[currentCategory].cursor += 1;
+        saveProgress();
+        if (progressState[currentCategory].cursor % 10 === 0) {
+          spawnConfetti(14);
+        }
+        renderCurrentCard(true);
+        isAnimating = false;
+    document.getElementById('btnResetCat').addEventListener('click', () => {
+      playSound('pop');
+      modalMode = 'category';
+      modalTitle.textContent = `Reset ${CATEGORY_META[currentCategory].name}?`;
+      modalDesc.textContent = 'Progres kategori ini akan dikembalikan ke 0 / 150 dan diacak ulang.';
+      confirmModal.classList.remove('hidden');
+    });
+
+    document.getElementById('btnResetCatBottom').addEventListener('click', () => {
+      playSound('pop');
+      modalMode = 'category';
+      modalTitle.textContent = `Acak Ulang ${CATEGORY_META[currentCategory].name}?`;
+      modalDesc.textContent = 'Urutan kartu kategori ini akan diacak ulang dari 0 / 150.';
+      confirmModal.classList.remove('hidden');
+    });
+
+    document.getElementById('btnBackMenu').addEventListener('click', () => {
+      playSound('pop');
+      updateMenuCounters();
+      showScreen(screenMenu);
+    });
+
+    document.getElementById('btnDoneMenu').addEventListener('click', () => {
+      playSound('pop');
+      updateMenuCounters();
+      showScreen(screenMenu);
+    });
+
+    document.getElementById('btnReplayCat').addEventListener('click', () => {
+      playSound('pop');
+      progressState[currentCategory] = createFreshCategoryState(currentCategory);
+      saveProgress();
+      showScreen(screenGame);
+      renderCurrentCard(true);
+    });
+
+    btnNextCard.addEventListener('click', advanceCard);
+    questionCard.addEventListener('click', advanceCard);
+
+    [btnSoundMenu, btnSoundGame].forEach(b => {
+      b.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        updateSoundIcons();
+        if (soundEnabled) playSound('pop');
+      });
+    });
+
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      playSound('pop');
+      resetModal.classList.remove('hidden');
+    });
+
+    document.getElementById('btnCancelReset').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+
+    document.getElementById('btnConfirmReset').addEventListener('click', () => {
+      Object.keys(CATEGORY_META).forEach(cat => {
+        progressState[cat] = createFreshCategoryState(cat);
+      });
+      saveProgress();
+      updateMenuCounters();
+      resetModal.classList.add('hidden');
+      playSound('win');
+      spawnConfetti(16);
+    });
+
+    // Inisialisasi awal
+    loadProgress();
+    updateMenuCounters();
+    updateSoundIcons();
+  </script>
+</body>
+</html>
